@@ -12,7 +12,7 @@ import urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "tools", "site_content.json")
-SITE = "https://your-choice-garments.vercel.app"
+SITE = "https://ycgarments.in"
 WA = "918220089690"
 
 pages = json.load(open(DATA, encoding="utf-8"))

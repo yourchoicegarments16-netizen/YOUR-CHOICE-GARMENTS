@@ -4,7 +4,7 @@
 <meta name="description" content="Article from Your Choice Garments blog on Tiruppur garment manufacturing and wholesale sourcing.">
 
 <meta name="robots" content="noindex,follow">
-<link rel="canonical" href="https://your-choice-garments.vercel.app/blog-post.html">
+<link rel="canonical" href="https://ycgarments.in/blog-post.html">
 <link rel="stylesheet" href="css/styles.css">
 <script defer src="js/config.js"></script><script defer src="js/blog.js"></script><script defer src="js/common.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(!b){document.getElementById('post').innerHTML='<p>Article not found. <a href="blog.html">Back to blog</a></p>';return;}
  document.title=b.title+' — Your Choice Garments';
  const desc=document.querySelector('meta[name="description"]'); if(desc) desc.content=b.excerpt+' Your Choice Garments, Tiruppur garment manufacturer.';
- const canon=document.querySelector('link[rel="canonical"]'); if(canon) canon.href='https://your-choice-garments.vercel.app/blog-post.html?id='+b.id;
+ const canon=document.querySelector('link[rel="canonical"]'); if(canon) canon.href='https://ycgarments.in/blog-post.html?id='+b.id;
  document.getElementById('post').innerHTML=`
   <p class="breadcrumb"><a href="index.html">Home</a> / <a href="blog.html">Blog</a> / ${b.title}</p>
   <img src="${b.img}" alt="${b.title} — Tiruppur garment manufacturing blog image" style="width:100%;border-radius:var(--radius);margin:18px 0;aspect-ratio:16/9;object-fit:cover">
