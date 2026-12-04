@@ -1,8 +1,6 @@
 User-agent: *
 Allow: /
-Disallow: /product.html
-Disallow: /blog-post.html
-Disallow: /qrpage.html
 Disallow: /tools/
+Disallow: /qrpage.html
 
 Sitemap: https://ycgarments.in/sitemap.xml
