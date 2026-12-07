@@ -11,7 +11,7 @@ import urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "tools", "site_content.json")
-SITE = "https://ycgarments.in"
+SITE = "https://www.ycgarments.in"
 WA = "918220089690"
 EMAIL = "yourchoicegarments@hacclothings.com"
 PHONE_DISPLAY = "+91 82200 89690"

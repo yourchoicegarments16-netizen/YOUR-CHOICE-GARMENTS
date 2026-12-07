@@ -3,4 +3,4 @@ Allow: /
 Disallow: /tools/
 Disallow: /qrpage.html
 
-Sitemap: https://ycgarments.in/sitemap.xml
+Sitemap: https://www.ycgarments.in/sitemap.xml
