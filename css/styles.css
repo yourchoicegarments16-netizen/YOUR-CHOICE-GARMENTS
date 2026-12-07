@@ -957,3 +957,9 @@ form .row label{margin-top:0}
 .blog-layout .article-body .prose + h2{margin-top:38px}
 .blog-aside .btn-primary,.blog-aside .btn-primary:hover{color:#fff}
 .blog-aside .btn-ghost{color:var(--navy);background:#fff}
+
+/* ---------- subtle scroll reveal (js/common.js) ---------- */
+@media (prefers-reduced-motion: no-preference){
+  html.motion-ready [data-reveal]{opacity:0;transform:translate3d(0,14px,0);transition:opacity .55s cubic-bezier(.22,.61,.36,1),transform .55s cubic-bezier(.22,.61,.36,1)}
+  html.motion-ready [data-reveal].is-in{opacity:1;transform:none}
+}

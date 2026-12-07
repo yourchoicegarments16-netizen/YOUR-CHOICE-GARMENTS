@@ -19,6 +19,7 @@ function headerHTML(){
     <div class="dropdown"><a href="products.html">Products <span class="caret" aria-hidden="true">▾</span></a>
       <div class="dropdown-menu">
         <a class="dd-all" href="products.html">All products</a>
+        <a href="mens-wear-manufacturer.html">Men's Wear Manufacturing</a>
         <a href="tshirts.html">T-Shirts</a>
         <a href="round-neck-t-shirts.html">Round Neck T-Shirts</a>
         <a href="oversized-t-shirts.html">Oversized T-Shirts</a>
@@ -95,10 +96,10 @@ function footerHTML(){
      <p>Tiruppur-based garment manufacturer and wholesale supplier. Blank, bulk, custom and private-label apparel for brands, retailers and businesses.</p>
    </div>
    <div><h4>Company</h4>
-     <a href="about.html">About Us</a><br><a href="manufacturing.html">Manufacturing</a><br><a href="wholesale.html">Wholesale</a><br><a href="enquiry.html#sample">Request a Sample</a><br><a href="enquiry.html">Wholesale Enquiry</a><br><a href="portfolio.html">Portfolio</a><br><a href="blog.html">Blog</a><br><a href="contact.html">Contact</a>
+     <a href="about.html">About Us</a><br><a href="manufacturing.html">Manufacturing</a><br><a href="wholesale.html">Wholesale</a><br><a href="garment-manufacturer-india.html">Garment Manufacturer in India</a><br><a href="garment-exporter-tiruppur.html">International Buyers</a><br><a href="enquiry.html#sample">Request a Sample</a><br><a href="enquiry.html">Wholesale Enquiry</a><br><a href="portfolio.html">Portfolio</a><br><a href="blog.html">Blog</a><br><a href="contact.html">Contact</a>
    </div>
    <div><h4>Products</h4>
-     <a href="round-neck-t-shirts.html">Round Neck T-Shirts</a><br><a href="oversized-t-shirts.html">Oversized T-Shirts</a><br><a href="polo-t-shirts.html">Polo T-Shirts</a><br><a href="polyester-sports-t-shirts.html">Polyester Sports T-Shirts</a><br><a href="full-sleeve-t-shirts.html">Full Sleeve T-Shirts</a><br><a href="boys-cotton-t-shirts.html">Boys Cotton T-Shirts</a><br><a href="hoodies.html">Hoodies</a><br><a href="sweatshirts.html">Sweatshirts</a>
+     <a href="mens-wear-manufacturer.html">Men's Wear Manufacturing</a><br><a href="round-neck-t-shirts.html">Round Neck T-Shirts</a><br><a href="oversized-t-shirts.html">Oversized T-Shirts</a><br><a href="polo-t-shirts.html">Polo T-Shirts</a><br><a href="polyester-sports-t-shirts.html">Polyester Sports T-Shirts</a><br><a href="full-sleeve-t-shirts.html">Full Sleeve T-Shirts</a><br><a href="boys-cotton-t-shirts.html">Boys Cotton T-Shirts</a><br><a href="hoodies.html">Hoodies</a><br><a href="sweatshirts.html">Sweatshirts</a>
    </div>
    <div><h4>Contact</h4>
      <div class="f-contact">
@@ -195,7 +196,40 @@ document.addEventListener('DOMContentLoaded',()=>{
   };
   fillMarquees();
   window.addEventListener('load',fillMarquees);
+  revealOnScroll();
 });
+
+// Subtle scroll reveal. Only below-the-fold blocks are marked, so nothing above
+// the fold shifts and nothing stays hidden if this script never runs.
+function revealOnScroll(){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let els=[...document.querySelectorAll('.section-head,.split,.grid > .card,.cta-band .container > *')]
+    .filter(el=>el.getBoundingClientRect().top>innerHeight*0.92);
+  if(!els.length) return;
+  document.documentElement.classList.add('motion-ready');
+  els.forEach(el=>{
+    el.setAttribute('data-reveal','');
+    const i=[...el.parentElement.children].indexOf(el);
+    el.style.transitionDelay=(Math.min(i,5)*55)+'ms';
+  });
+  let ticking=false;
+  function check(){
+    ticking=false;
+    els=els.filter(el=>{
+      if(el.getBoundingClientRect().top>=innerHeight*0.95) return true;
+      el.classList.add('is-in');
+      return false;
+    });
+    if(!els.length){
+      removeEventListener('scroll',onScroll);
+      removeEventListener('resize',onScroll);
+    }
+  }
+  function onScroll(){ if(!ticking){ ticking=true; requestAnimationFrame(check); } }
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',onScroll);
+  check();
+}
 
 // TrustSeal links: mobile opens a certificate popup, desktop follows the link
 let trustLastFocus=null;
