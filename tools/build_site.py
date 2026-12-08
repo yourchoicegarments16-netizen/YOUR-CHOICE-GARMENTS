@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "tools", "site_content.json")
 SITE = "https://www.ycgarments.in"
 WA = "918220089690"
-EMAIL = "yourchoicegarments@hacclothings.com"
+EMAIL = "info@ycgarments.in"
 PHONE_DISPLAY = "+91 82200 89690"
 ADDRESS = "2, 1st Street, Balamurugan Nagar, Valayankadu, Tiruppur – 641603, Tamil Nadu"
 
@@ -560,7 +560,7 @@ CONTACT_EXTRA = """
    <h2>Call or WhatsApp</h2>
    <ul class="contact-list" style="margin-top:22px">
     <li><span class="ico" aria-hidden="true">☎</span><div><b>Phone / WhatsApp</b><a href="tel:+918220089690">+91 82200 89690</a><br><a href="tel:+919842230613">+91 98422 30613</a></div></li>
-    <li><span class="ico" aria-hidden="true">✉</span><div><b>Email</b><a href="mailto:yourchoicegarments@hacclothings.com">yourchoicegarments@hacclothings.com</a></div></li>
+    <li><span class="ico" aria-hidden="true">✉</span><div><b>Email</b><a href="mailto:info@ycgarments.in">info@ycgarments.in</a></div></li>
     <li><span class="ico" aria-hidden="true">⌂</span><div><b>Unit address</b>2, 1st Street, Balamurugan Nagar, Valayankadu, Tiruppur – 641603, Tamil Nadu</div></li>
     <li><span class="ico" aria-hidden="true">↗</span><div><b>Directions</b><a href="https://www.google.com/maps/dir/?api=1&amp;destination=11.1187068,77.3221267" target="_blank" rel="noopener">Open in Google Maps</a></div></li>
    </ul>

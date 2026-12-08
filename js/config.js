@@ -5,7 +5,7 @@ window.YCG = {
   phoneDisplay: "+91 82200 89690",
   phoneSecondary: "+919842230613", // VERIFY
   phoneSecondaryDisplay: "+91 98422 30613",
-  email: "yourchoicegarments@hacclothings.com", // confirmed by owner
+  email: "info@ycgarments.in", // confirmed by owner
   hacEmail: "hacclothingtiruppur@gmail.com", // HAC label enquiries
   address: "2, 1st Street, Balamurugan Nagar, Valayankadu, Tiruppur – 641603, Tamil Nadu", // Your Choice Garments
   hacAddress: "No. 17, Krishna Nagar, College Road, Tiruppur – 641603", // printed on the HAC visiting card
@@ -13,9 +13,32 @@ window.YCG = {
   indiamart: "https://www.indiamart.com/yourchoicegarments/profile.html",
   trustseal: "https://www.indiamart.com/hacclothings/trustseal/",
   instagram: "https://www.instagram.com/hac_clothings/",
-  maps: "https://www.google.com/maps/dir/?api=1&destination=11.1187068,77.3221267"
+  maps: "https://www.google.com/maps/dir/?api=1&destination=11.1187068,77.3221267",
+  // Enquiry log (Google Sheet). Leave empty until the Apps Script is deployed:
+  // see tools/ENQUIRY-SHEET-SETUP.md. Token must match tools/enquiry-sheet.gs.
+  enquirySheet: "",
+  enquirySheetToken: "ycg-enq-7f3a91c4"
 };
 function waLink(msg){ return "https://wa.me/"+window.YCG.whatsapp.replace(/\D/g,'')+"?text="+encodeURIComponent(msg); }
+function sendEnquiryToSheet(type, data){
+  const url = window.YCG.enquirySheet;
+  if(!url) return;
+  const payload = Object.assign({
+    token: window.YCG.enquirySheetToken,
+    type: type,
+    page: location.pathname
+  }, data);
+  try{
+    // no-cors + keepalive: fire and forget, survives the WhatsApp navigation.
+    fetch(url, {
+      method: "POST",
+      mode: "no-cors",
+      keepalive: true,
+      headers: {"Content-Type": "text/plain;charset=utf-8"},
+      body: JSON.stringify(payload)
+    }).catch(()=>{});
+  }catch(e){}
+}
 function sampleMsg(d){
   return "Hello Your Choice Garments,\n\n"+
   "I would like to request a product sample.\n\n"+
