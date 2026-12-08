@@ -15,7 +15,8 @@ var SHEET_NAME = 'Enquiries';
 var HEADERS = [
   'Timestamp', 'Type', 'Name', 'Business / Brand', 'Phone', 'Email',
   'Buyer type', 'Requirement', 'Product', 'Quantity', 'Size', 'Colour',
-  'Customisation', 'Country', 'Delivery location', 'Notes', 'Page'
+  'Customisation', 'Country', 'Delivery location', 'Notes', 'Message',
+  'WhatsApp to', 'Page'
 ];
 
 function doPost(e) {
@@ -28,7 +29,8 @@ function doPost(e) {
       new Date(), text_(d.type), text_(d.name), text_(d.business), text_(d.phone),
       text_(d.email), text_(d.buyer), text_(d.requirement), text_(d.product),
       text_(d.quantity), text_(d.size), text_(d.colour), text_(d.customisation),
-      text_(d.country), text_(d.location), text_(d.notes), text_(d.page)
+      text_(d.country), text_(d.location), text_(d.notes), text_(d.message),
+      text_(d.waTo), text_(d.page)
     ]);
     return out_('ok');
   } catch (err) {
@@ -44,21 +46,29 @@ function out_(msg) {
   return ContentService.createTextOutput(msg).setMimeType(ContentService.MimeType.TEXT);
 }
 
-// Force text so a value starting with = + - @ can never run as a sheet formula.
+// Force text so a value starting with "=" can never run as a sheet formula.
+// Only "=" matters: "+91..." phone numbers must stay readable.
 function text_(v) {
   v = v == null ? '' : String(v).slice(0, 1000);
-  return /^[=+\-@]/.test(v) ? "'" + v : v;
+  return /^=/.test(v) ? "'" + v : v;
 }
 
 function getSheet_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sh = ss.getSheetByName(SHEET_NAME);
   if (!sh) sh = ss.insertSheet(SHEET_NAME);
-  if (sh.getLastRow() === 0) {
-    sh.appendRow(HEADERS);
-    sh.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
+  // Rewrite the header row whenever the column list changes, so the live sheet
+  // picks up new columns without manual editing.
+  var head = sh.getRange(1, 1, 1, HEADERS.length).getValues()[0].join('|');
+  if (head !== HEADERS.join('|')) {
+    sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold');
     sh.setFrozenRows(1);
-    sh.autoResizeColumns(1, HEADERS.length);
+    sh.autoResizeColumns(1, 16);
+    sh.setColumnWidth(17, 420);
+    sh.setColumnWidth(18, 140);
+    sh.setColumnWidth(19, 150);
+    sh.getRange(2, 1, 500, 1).setNumberFormat('dd mmm yyyy, hh:mm:ss');
+    sh.getRange(2, 17, 500, 1).setWrap(true);
   }
   return sh;
 }

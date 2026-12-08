@@ -25,7 +25,9 @@ function sendEnquiryToSheet(type, data){
   const payload = Object.assign({
     token: window.YCG.enquirySheetToken,
     type: type,
-    page: location.pathname
+    page: location.pathname,
+    // Destination WhatsApp number the message is sent to.
+    waTo: window.YCG.whatsapp
   }, data);
   try{
     // no-cors + keepalive: fire and forget, survives the WhatsApp navigation.

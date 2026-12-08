@@ -6,7 +6,13 @@ you which form it came from: `Bulk order enquiry`, `Sample request`, or the
 contact form's own choice (Wholesale / bulk, Custom apparel, Private label …).
 
 Until `enquirySheet` is filled in `js/config.js`, nothing is sent and the forms
-work exactly as they do now. So this can be switched on without a redeploy.
+work exactly as they do now.
+
+Each row records: **Timestamp** (server time), **Type** (which form/subject),
+**Name**, business, phone, email, buyer type, requirement, product, quantity,
+size, colour, customisation, country, delivery location, notes, the exact
+**Message** sent to WhatsApp, the **WhatsApp to** number it was addressed to,
+and the **Page** it came from.
 
 ## 1. Create the sheet
 
@@ -50,11 +56,15 @@ A row should appear. `forbidden` in the response means the token does not match.
 
 ## Notes
 
+- After editing this script, publish the change with **Deploy → Manage
+  deployments → pencil → Version: New version → Deploy**. The `/exec` URL stays
+  the same; a "New deployment" would create a different URL.
+- The header row is rewritten automatically when the column list changes, so new
+  columns appear without you editing the sheet.
 - Change `TOKEN` in the script and `enquirySheetToken` in `js/config.js`
   together if you ever want to rotate it. Nobody can write to the sheet without it.
-- Cell values are forced to text, so a message starting with `=` cannot run as a
-  formula.
-- Values are trimmed to 1,000 characters per field.
+- Values starting with `=` are prefixed to text, so a message cannot run as a
+  formula. Values are trimmed to 1,000 characters per field.
 - If someone submits twice, you get two rows. The sheet is a lead log, not the
   source of truth for orders.
 - Rotating the sheet: create a new one, re-deploy, swap the URL. Old rows stay put.
