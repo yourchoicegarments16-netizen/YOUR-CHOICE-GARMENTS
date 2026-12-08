@@ -324,7 +324,10 @@ document.addEventListener('click',e=>{
 (function(){
   const hero=document.querySelector('.page-hero[data-deco="hero-blog-post"]');
   if(!hero||!hero.querySelector('.container')) return;
-  const url=location.href.split('#')[0];
+  const canon=document.querySelector('link[rel="canonical"]');
+  // Always share the canonical address, never the address bar (tracking params,
+  // preview hosts, apex/http variants).
+  const url=canon&&canon.href?canon.href:location.href.split('#')[0];
   const h1=document.querySelector('h1');
   const title=(h1?h1.textContent:document.title).trim();
   const icon={
