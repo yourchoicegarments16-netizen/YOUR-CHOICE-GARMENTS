@@ -8,6 +8,12 @@ contact form's own choice (Wholesale / bulk, Custom apparel, Private label …).
 Until `enquirySheet` is filled in `js/config.js`, nothing is sent and the forms
 work exactly as they do now.
 
+Every page reports in:
+- `Enquiry.html` — bulk order and sample request forms.
+- `contact.html` — the short form.
+- Every other page — any **WhatsApp** button (product, blog, home, HAC) logs a
+  row with Type `WhatsApp click`, the page, and the prefilled message.
+
 Each row records: **Timestamp** (server time), **Type** (which form/subject),
 **Name**, business, phone, email, buyer type, requirement, product, quantity,
 size, colour, customisation, country, delivery location, notes, the exact

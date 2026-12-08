@@ -279,3 +279,13 @@ document.addEventListener('click',e=>{
   }
   openTrustModal(img,link);
 });
+
+// Any WhatsApp button anywhere on the site also feeds the enquiry log, so
+// pages without a form (product, blog, home) still leave a record of the tap.
+document.addEventListener('click',e=>{
+  const a=e.target.closest&&e.target.closest('a[href*="wa.me/"]');
+  if(!a||typeof sendEnquiryToSheet!=='function') return;
+  let text='';
+  try{ text=new URL(a.href).searchParams.get('text')||''; }catch(_){}
+  sendEnquiryToSheet('WhatsApp click',{message:text||a.href});
+});
