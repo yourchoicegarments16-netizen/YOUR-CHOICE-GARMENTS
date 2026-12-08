@@ -14,9 +14,8 @@ window.YCG = {
   trustseal: "https://www.indiamart.com/hacclothings/trustseal/",
   instagram: "https://www.instagram.com/hac_clothings/",
   maps: "https://www.google.com/maps/dir/?api=1&destination=11.1187068,77.3221267",
-  // Enquiry log (Google Sheet). Leave empty until the Apps Script is deployed:
-  // see tools/ENQUIRY-SHEET-SETUP.md. Token must match tools/enquiry-sheet.gs.
-  enquirySheet: "",
+  // Enquiry log (Google Sheet). Apps Script web app URL, see tools/ENQUIRY-SHEET-SETUP.md.
+  enquirySheet: "https://script.google.com/macros/s/AKfycbzH0p_CqPKdgf-K3ditPMrhYbL8SKbFLTtKF64utSWHHhl4TiV7VIaDe2D1gBmAR_M/exec",
   enquirySheetToken: "ycg-enq-7f3a91c4"
 };
 function waLink(msg){ return "https://wa.me/"+window.YCG.whatsapp.replace(/\D/g,'')+"?text="+encodeURIComponent(msg); }
