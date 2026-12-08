@@ -11,8 +11,11 @@ work exactly as they do now.
 Every page reports in:
 - `Enquiry.html` — bulk order and sample request forms.
 - `contact.html` — the short form.
+- "Request a Quote" buttons — now open the enquiry form, so name and number
+  are captured there instead of a bare WhatsApp chat.
 - Every other page — any **WhatsApp** button (product, blog, home, HAC) logs a
-  row with Type `WhatsApp click`, the page, and the prefilled message.
+  row with Type `WhatsApp click`, the page, and the prefilled message. If the
+  same visitor has already sent a form, their name and phone are attached.
 
 Each row records: **Timestamp** (server time), **Type** (which form/subject),
 **Name**, business, phone, email, buyer type, requirement, product, quantity,
