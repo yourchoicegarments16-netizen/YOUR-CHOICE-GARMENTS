@@ -53,6 +53,8 @@ function text_(v) {
   return /^=/.test(v) ? "'" + v : v;
 }
 
+var ROWS = 1000; // rows kept formatted
+
 function getSheet_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sh = ss.getSheetByName(SHEET_NAME);
@@ -61,14 +63,45 @@ function getSheet_() {
   // picks up new columns without manual editing.
   var head = sh.getRange(1, 1, 1, HEADERS.length).getValues()[0].join('|');
   if (head !== HEADERS.join('|')) {
-    sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold');
-    sh.setFrozenRows(1);
-    sh.autoResizeColumns(1, 16);
-    sh.setColumnWidth(17, 420);
-    sh.setColumnWidth(18, 140);
-    sh.setColumnWidth(19, 150);
-    sh.getRange(2, 1, 500, 1).setNumberFormat('dd mmm yyyy, hh:mm:ss');
-    sh.getRange(2, 17, 500, 1).setWrap(true);
+    sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
   }
+  // No conditional rules means the sheet has not been styled yet.
+  if (sh.getConditionalFormatRules().length === 0) formatSheet_(sh);
   return sh;
+}
+
+function formatSheet_(sh) {
+  var n = HEADERS.length;
+
+  sh.getRange(1, 1, 1, n)
+    .setBackground('#0B1740').setFontColor('#FFFFFF').setFontWeight('bold')
+    .setVerticalAlignment('middle');
+  sh.setRowHeight(1, 38);
+  sh.setFrozenRows(1);
+  sh.setFrozenColumns(2); // keep date and type visible while scrolling right
+
+  var widths = [150, 150, 150, 140, 120, 190, 110, 120, 160, 90, 70, 80, 140, 100, 170, 220, 420, 140, 140];
+  for (var i = 1; i <= n; i++) sh.setColumnWidth(i, widths[i - 1]);
+
+  sh.getRange(2, 1, ROWS, n).setVerticalAlignment('top');
+  sh.getRange(2, 1, ROWS, 1).setNumberFormat('dd mmm yyyy, hh:mm:ss');
+  sh.getRange(2, 16, ROWS, 2).setWrap(true); // Notes + Message
+
+  var all = sh.getRange(2, 1, ROWS, n);
+  var typeCol = sh.getRange(2, 2, ROWS, 1);
+  sh.setConditionalFormatRules([
+    rule_(all, '=AND(LEN($A2)>0,ISEVEN(ROW()))', '#F4F7FC'),          // zebra rows
+    rule_(typeCol, '=$B2="Bulk order enquiry"', '#DCE7FF'),            // blue
+    rule_(typeCol, '=$B2="Sample request"', '#FFF1C9')                 // yellow
+  ]);
+
+  if (!sh.getFilter()) sh.getRange(1, 1, ROWS, n).createFilter();
+}
+
+function rule_(range, formula, background) {
+  return SpreadsheetApp.newConditionalFormatRule()
+    .setRanges([range])
+    .whenFormulaSatisfied(formula)
+    .setBackground(background)
+    .build();
 }

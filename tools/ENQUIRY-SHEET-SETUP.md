@@ -56,6 +56,9 @@ A row should appear. `forbidden` in the response means the token does not match.
 
 ## Notes
 
+- The sheet styles itself on the next enquiry: navy frozen header, date and type
+  columns frozen, zebra rows, a filter on the header row, and colour-coded Type
+  (blue = bulk, yellow = sample). Message wraps in a wide column.
 - After editing this script, publish the change with **Deploy → Manage
   deployments → pencil → Version: New version → Deploy**. The `/exec` URL stays
   the same; a "New deployment" would create a different URL.
