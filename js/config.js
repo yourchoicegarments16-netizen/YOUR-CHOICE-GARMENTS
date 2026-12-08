@@ -22,12 +22,21 @@ function waLink(msg){ return "https://wa.me/"+window.YCG.whatsapp.replace(/\D/g,
 function sendEnquiryToSheet(type, data){
   const url = window.YCG.enquirySheet;
   if(!url) return;
+  // Remember a name and number once given in a form, so later WhatsApp taps
+  // from any page can be attributed. Cleared by the visitor's browser settings.
+  let known = {};
+  try{ known = JSON.parse(localStorage.getItem('ycgEnquiry') || '{}'); }catch(e){}
+  if(data.name && data.phone){
+    try{ localStorage.setItem('ycgEnquiry', JSON.stringify({name:data.name, phone:data.phone})); }catch(e){}
+  }
   const payload = Object.assign({
     token: window.YCG.enquirySheetToken,
     type: type,
     page: location.pathname,
     // Destination WhatsApp number the message is sent to.
-    waTo: window.YCG.whatsapp
+    waTo: window.YCG.whatsapp,
+    name: known.name || '',
+    phone: known.phone || ''
   }, data);
   try{
     // no-cors + keepalive: fire and forget, survives the WhatsApp navigation.
