@@ -49,7 +49,7 @@
 
     <div class="enq-group"><span>02</span>Your requirement</div>
     <div class="row"><div><label for="ebuyer">Buyer type</label><select id="ebuyer" name="buyer"><option>Brand</option><option>Retailer</option><option>Wholesaler</option><option>Corporate</option><option>Event</option><option>Other</option></select></div><div><label for="ereq">Requirement</label><select id="ereq" name="req"><option>Blank</option><option>Customised</option><option>Private label</option></select></div></div>
-    <div class="row"><div><label for="eproduct">Product interest</label><input id="eproduct" name="product" placeholder="e.g. Oversized T-shirts"></div><div><label for="eqty">Approximate quantity</label><input id="eqty" name="qty" placeholder="e.g. 500 pieces"></div></div>
+    <div class="row"><div><label for="eproduct">Product interest</label><select id="eproduct" name="product"><option value="">Select a product</option><option>Oversized T-Shirts</option><option>Round Neck T-Shirts</option><option>Polo T-Shirts</option><option>T-Shirts</option><option>Full Sleeve T-Shirts</option><option>Custom Printed T-Shirts</option><option>Polyester Sports T-Shirts</option><option>Boys Cotton T-Shirts</option><option>Hoodies</option><option>Sweatshirts</option><option>Winter Wear</option><option>Private Label</option><option>Customisation</option><option>Other / not sure</option></select></div><div><label for="eqty">Approximate quantity</label><input id="eqty" name="qty" placeholder="e.g. 500 pieces (any quantity from 5)"></div></div>
     <div class="row"><div><label for="ecountry">Country</label><input id="ecountry" name="country" autocomplete="country-name" placeholder="India"></div><div><label for="elocation">Delivery city / state</label><input id="elocation" name="location" autocomplete="address-level2" placeholder="e.g. Coimbatore, Tamil Nadu"></div></div>
     <label for="enotes">Notes / specifications</label><textarea id="enotes" name="notes" rows="2" placeholder="Sizes, colours, fabric, printing, delivery location…"></textarea>
     <label class="consent"><input type="checkbox" required id="econsent"> I consent to being contacted about this enquiry.</label>
@@ -151,7 +151,20 @@ function showTab(name){
  document.getElementById('panelSample').hidden=name!=='sample';
 }
 tabs.forEach(t=>t.addEventListener('click',()=>showTab(t.dataset.tab)));
-const sampleParam=new URLSearchParams(location.search).get('sample');
+const params=new URLSearchParams(location.search);
+const productParam=params.get('product');
+const fromParam=params.get('from');
+if(productParam){
+ const sel=document.getElementById('eproduct');
+ if([...sel.options].some(o=>o.value===productParam)) sel.value=productParam;
+ else sel.value='Other / not sure';
+ document.getElementById('sproduct').value=productParam;
+}
+if(fromParam){
+ const notes=document.getElementById('enotes');
+ if(!notes.value) notes.value='Sent from the '+fromParam+' page.';
+}
+const sampleParam=params.get('sample');
 if(sampleParam) document.getElementById('sproduct').value=sampleParam;
 if(sampleParam||location.hash==='#sample') showTab('sample');
 

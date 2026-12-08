@@ -560,8 +560,8 @@ form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 form .row label{margin-top:0}
 @media(max-width:560px){form .row{grid-template-columns:1fr;gap:0}}
 .form-note{font-size:12px;color:var(--muted);margin-top:14px}
-.consent{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:13px;font-weight:400}
-.consent input{width:auto;margin-top:4px}
+.consent{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px;font-weight:500;color:var(--navy);background:#F6F8FC;border:1px solid var(--border);border-radius:8px;padding:10px 12px;line-height:1.5}
+.consent input{width:17px;height:17px;margin-top:2px;accent-color:var(--blue);flex:none}
 @media(max-width:900px){.split .form-card{order:-1}}
 
 /* ---------- enquiry page ---------- */

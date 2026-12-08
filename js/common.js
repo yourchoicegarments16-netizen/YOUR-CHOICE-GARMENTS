@@ -280,12 +280,42 @@ document.addEventListener('click',e=>{
   openTrustModal(img,link);
 });
 
-// Any WhatsApp button anywhere on the site also feeds the enquiry log, so
-// pages without a form (product, blog, home) still leave a record of the tap.
+// Every WhatsApp button opens the enquiry form first, so a name and number are
+// captured before the chat starts. The form prefills the product and the page.
+const ENQ_PRODUCTS={
+ 'tshirts.html':'T-Shirts',
+ 'round-neck-t-shirts.html':'Round Neck T-Shirts',
+ 'oversized-t-shirts.html':'Oversized T-Shirts',
+ 'polo-t-shirts.html':'Polo T-Shirts',
+ 'full-sleeve-t-shirts.html':'Full Sleeve T-Shirts',
+ 'custom-printed-t-shirts.html':'Custom Printed T-Shirts',
+ 'polyester-sports-t-shirts.html':'Polyester Sports T-Shirts',
+ 'boys-cotton-t-shirts.html':'Boys Cotton T-Shirts',
+ 'hoodies.html':'Hoodies',
+ 'sweatshirts.html':'Sweatshirts',
+ 'winter-wear.html':'Winter Wear',
+ 'private-label.html':'Private Label',
+ 'customisation.html':'Customisation'
+};
 document.addEventListener('click',e=>{
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
   const a=e.target.closest&&e.target.closest('a[href*="wa.me/"]');
-  if(!a||typeof sendEnquiryToSheet!=='function') return;
-  let text='';
-  try{ text=new URL(a.href).searchParams.get('text')||''; }catch(_){}
-  sendEnquiryToSheet('WhatsApp click',{message:text||a.href});
+  if(!a) return;
+  const page=location.pathname.split('/').pop()||'index.html';
+  if(page==='enquiry.html'){
+    // Already on the form: keep the chat link direct, but record the tap.
+    if(typeof sendEnquiryToSheet==='function'){
+      let text='';
+      try{ text=new URL(a.href).searchParams.get('text')||''; }catch(_){}
+      sendEnquiryToSheet('WhatsApp click',{message:text||a.href});
+    }
+    return;
+  }
+  e.preventDefault();
+  const product=ENQ_PRODUCTS[page]||'';
+  const from=product||(document.title.split('|')[0]||'').trim();
+  const q=new URLSearchParams();
+  if(product) q.set('product',product);
+  if(from) q.set('from',from);
+  location.href='enquiry.html'+(q.toString()?'?'+q.toString():'');
 });

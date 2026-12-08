@@ -9,13 +9,12 @@ Until `enquirySheet` is filled in `js/config.js`, nothing is sent and the forms
 work exactly as they do now.
 
 Every page reports in:
-- `Enquiry.html` — bulk order and sample request forms.
+- `enquiry.html` — bulk order and sample request forms. Product interest is a
+  dropdown; arriving from a product page preselects it and notes the source.
 - `contact.html` — the short form.
-- "Request a Quote" buttons — now open the enquiry form, so name and number
-  are captured there instead of a bare WhatsApp chat.
-- Every other page — any **WhatsApp** button (product, blog, home, HAC) logs a
-  row with Type `WhatsApp click`, the page, and the prefilled message. If the
-  same visitor has already sent a form, their name and phone are attached.
+- Any **WhatsApp** button on any other page now opens the enquiry form first,
+  prefilled with that page's product, then WhatsApp after submitting. Name and
+  number are therefore captured for every lead.
 
 Each row records: **Timestamp** (server time), **Type** (which form/subject),
 **Name**, business, phone, email, buyer type, requirement, product, quantity,
