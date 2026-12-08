@@ -9,3 +9,6 @@ _*.webp
 __pycache__/
 essentials/
 images/portfolio images of brands we supplied/
+# Original uploaded artwork - resized web versions are assets/blog/psg-expo-2026-*.jpg
+assets/blog/YOUR CHOICE GARMENTS pamplet.jpg
+assets/blog/your chosice garments stall for prodects of PSG prodects event in coimbatore codissia stall number e-25.png
