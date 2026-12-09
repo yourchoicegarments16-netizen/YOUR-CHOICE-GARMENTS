@@ -1,6 +1,9 @@
+// Current page as a slug: /about, /about.html and / all compare as "about"/"index".
+function pageSlug(){
+  return (location.pathname.split('/').pop()||'').replace(/\.html$/i,'').toLowerCase()||'index';
+}
 function navLink(href,label){
-  const page=(location.pathname.split('/').pop()||'index.html').toLowerCase();
-  const active = page===href ? ' class="active"' : '';
+  const active = pageSlug()===(href==='/'?'index':href.split('/').pop().replace(/\.html$/i,'').toLowerCase()) ? ' class="active"' : '';
   return `<a href="${href}"${active}>${label}</a>`;
 }
 function headerHTML(){
@@ -9,66 +12,66 @@ function headerHTML(){
    <span><a href="tel:${window.YCG.phone}">${window.YCG.phoneDisplay}</a><span class="dot">·</span><a href="tel:${window.YCG.phoneSecondary}">${window.YCG.phoneSecondaryDisplay}</a><span class="dot">·</span><a href="${waLink('Hello Your Choice Garments, I would like to enquire.')}" target="_blank" rel="noopener">WhatsApp</a><span class="dot">·</span><a href="${window.YCG.indiamart}" target="_blank" rel="noopener">IndiaMART</a></span>
  </div></div>
  <header class="site"><div class="container nav">
-  <a class="logo" href="index.html" aria-label="Your Choice Garments home">
+  <a class="logo" href="/" aria-label="Your Choice Garments home">
     <img src="assets/brand/your-choice-garments-logo-transparent.png" alt="Your Choice Garments logo">
     <span class="logo-txt"><strong>Your Choice Garments</strong><span>Tiruppur · Since 2017</span></span>
   </a>
   <nav class="navlinks" aria-label="Primary">
-    ${navLink('index.html','Home')}
-    ${navLink('about.html','About')}
-    <div class="dropdown"><a href="products.html">Products <span class="caret" aria-hidden="true">▾</span></a>
+    ${navLink('/','Home')}
+    ${navLink('about','About')}
+    <div class="dropdown"><a href="products">Products <span class="caret" aria-hidden="true">▾</span></a>
       <div class="dropdown-menu">
-        <a class="dd-all" href="products.html">All products</a>
-        <a href="mens-wear-manufacturer.html">Men's Wear Manufacturing</a>
-        <a href="tshirts.html">T-Shirts</a>
-        <a href="round-neck-t-shirts.html">Round Neck T-Shirts</a>
-        <a href="oversized-t-shirts.html">Oversized T-Shirts</a>
-        <a href="polo-t-shirts.html">Polo T-Shirts</a>
-        <a href="polyester-sports-t-shirts.html">Polyester Sports T-Shirts</a>
-        <a href="full-sleeve-t-shirts.html">Full Sleeve T-Shirts</a>
-        <a href="boys-cotton-t-shirts.html">Boys Cotton T-Shirts</a>
-        <a href="winter-wear.html">Winter Wear</a>
-        <a href="hoodies.html">Hoodies</a>
-        <a href="sweatshirts.html">Sweatshirts</a>
+        <a class="dd-all" href="products">All products</a>
+        <a href="mens-wear-manufacturer">Men's Wear Manufacturing</a>
+        <a href="tshirts">T-Shirts</a>
+        <a href="round-neck-t-shirts">Round Neck T-Shirts</a>
+        <a href="oversized-t-shirts">Oversized T-Shirts</a>
+        <a href="polo-t-shirts">Polo T-Shirts</a>
+        <a href="polyester-sports-t-shirts">Polyester Sports T-Shirts</a>
+        <a href="full-sleeve-t-shirts">Full Sleeve T-Shirts</a>
+        <a href="boys-cotton-t-shirts">Boys Cotton T-Shirts</a>
+        <a href="winter-wear">Winter Wear</a>
+        <a href="hoodies">Hoodies</a>
+        <a href="sweatshirts">Sweatshirts</a>
       </div>
     </div>
-    <div class="dropdown"><a href="wholesale.html">Wholesale <span class="caret" aria-hidden="true">▾</span></a>
+    <div class="dropdown"><a href="wholesale">Wholesale <span class="caret" aria-hidden="true">▾</span></a>
       <div class="dropdown-menu">
-        <a class="dd-all" href="wholesale.html">Wholesale overview</a>
-        <a href="enquiry.html#sample">Request a Sample</a>
+        <a class="dd-all" href="wholesale">Wholesale overview</a>
+        <a href="enquiry#sample">Request a Sample</a>
       </div>
     </div>
-    <div class="dropdown"><a href="customisation.html">Customisation <span class="caret" aria-hidden="true">▾</span></a>
+    <div class="dropdown"><a href="customisation">Customisation <span class="caret" aria-hidden="true">▾</span></a>
       <div class="dropdown-menu">
-        <a href="customisation.html">Customisation</a>
-        <a href="custom-printed-t-shirts.html">Custom Printed T-Shirts</a>
-        <a href="private-label.html">Private Label</a>
+        <a href="customisation">Customisation</a>
+        <a href="custom-printed-t-shirts">Custom Printed T-Shirts</a>
+        <a href="private-label">Private Label</a>
       </div>
     </div>
-    ${navLink('manufacturing.html','Manufacturing')}
-    ${navLink('portfolio.html','Portfolio')}
-    ${navLink('blog.html','Blog')}
-    ${navLink('hac.html','HAC')}
-    ${navLink('contact.html','Contact')}
-    <a class="btn btn-primary btn-sm" href="enquiry.html">Enquire Now</a>
+    ${navLink('manufacturing','Manufacturing')}
+    ${navLink('portfolio','Portfolio')}
+    ${navLink('blog','Blog')}
+    ${navLink('hac','HAC')}
+    ${navLink('contact','Contact')}
+    <a class="btn btn-primary btn-sm" href="enquiry">Enquire Now</a>
   </nav>
   <button class="hamburger" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
  </div></header>
  <div class="mobile-menu" id="mobileMenu">
    <button class="close" id="closeMenu" aria-label="Close menu">✕</button>
    <nav class="mobile-links" aria-label="Mobile">
-     <a href="index.html">Home</a>
-     <a href="about.html">About</a>
+     <a href="/">Home</a>
+     <a href="about">About</a>
      <button type="button" class="mobile-sub" data-sub="products">Products <span aria-hidden="true">›</span></button>
      <button type="button" class="mobile-sub" data-sub="wholesale">Wholesale <span aria-hidden="true">›</span></button>
      <button type="button" class="mobile-sub" data-sub="customisation">Customisation <span aria-hidden="true">›</span></button>
-     <a href="manufacturing.html">Manufacturing</a>
-     <a href="portfolio.html">Portfolio</a>
-     <a href="blog.html">Blog</a>
-     <a href="hac.html">HAC</a>
-     <a href="contact.html">Contact</a>
+     <a href="manufacturing">Manufacturing</a>
+     <a href="portfolio">Portfolio</a>
+     <a href="blog">Blog</a>
+     <a href="hac">HAC</a>
+     <a href="contact">Contact</a>
    </nav>
-   <a class="btn btn-primary" href="enquiry.html">Enquire Now</a>
+   <a class="btn btn-primary" href="enquiry">Enquire Now</a>
    <div class="mobile-quick">
      <a href="tel:${window.YCG.phone}" class="mq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><small>Call</small></a>
      <a href="${waLink('Hello Your Choice Garments, I would like to enquire.')}" target="_blank" rel="noopener" class="mq mq-wa"><img src="assets/whatsapp.png" alt=""><small>WhatsApp</small></a>
@@ -86,7 +89,7 @@ function headerHTML(){
   </div>`;
 }
 function footerHTML(){
-  const isHac = /hac\.html/i.test(location.pathname);
+  const isHac = /\/hac(\.html)?$/i.test(location.pathname);
   const email = isHac ? window.YCG.hacEmail : window.YCG.email;
   const addr = isHac ? window.YCG.hacAddress : window.YCG.address;
  return `<footer><div class="container">
@@ -96,10 +99,10 @@ function footerHTML(){
      <p>Tiruppur-based garment manufacturer and wholesale supplier. Blank, bulk, custom and private-label apparel for brands, retailers and businesses.</p>
    </div>
    <div><h4>Company</h4>
-     <a href="about.html">About Us</a><br><a href="manufacturing.html">Manufacturing</a><br><a href="wholesale.html">Wholesale</a><br><a href="garment-manufacturer-india.html">Garment Manufacturer in India</a><br><a href="garment-exporter-tiruppur.html">International Buyers</a><br><a href="clothing-manufacturer-for-startups.html">For Startups</a><br><a href="enquiry.html#sample">Request a Sample</a><br><a href="enquiry.html">Wholesale Enquiry</a><br><a href="portfolio.html">Portfolio</a><br><a href="blog.html">Blog</a><br><a href="contact.html">Contact</a>
+     <a href="about">About Us</a><br><a href="manufacturing">Manufacturing</a><br><a href="wholesale">Wholesale</a><br><a href="garment-manufacturer-india">Garment Manufacturer in India</a><br><a href="garment-exporter-tiruppur">International Buyers</a><br><a href="clothing-manufacturer-for-startups">For Startups</a><br><a href="enquiry#sample">Request a Sample</a><br><a href="enquiry">Wholesale Enquiry</a><br><a href="portfolio">Portfolio</a><br><a href="blog">Blog</a><br><a href="contact">Contact</a>
    </div>
    <div><h4>Products</h4>
-     <a href="mens-wear-manufacturer.html">Men's Wear Manufacturing</a><br><a href="round-neck-t-shirts.html">Round Neck T-Shirts</a><br><a href="oversized-t-shirts.html">Oversized T-Shirts</a><br><a href="polo-t-shirts.html">Polo T-Shirts</a><br><a href="polyester-sports-t-shirts.html">Polyester Sports T-Shirts</a><br><a href="full-sleeve-t-shirts.html">Full Sleeve T-Shirts</a><br><a href="boys-cotton-t-shirts.html">Boys Cotton T-Shirts</a><br><a href="hoodies.html">Hoodies</a><br><a href="sweatshirts.html">Sweatshirts</a>
+     <a href="mens-wear-manufacturer">Men's Wear Manufacturing</a><br><a href="round-neck-t-shirts">Round Neck T-Shirts</a><br><a href="oversized-t-shirts">Oversized T-Shirts</a><br><a href="polo-t-shirts">Polo T-Shirts</a><br><a href="polyester-sports-t-shirts">Polyester Sports T-Shirts</a><br><a href="full-sleeve-t-shirts">Full Sleeve T-Shirts</a><br><a href="boys-cotton-t-shirts">Boys Cotton T-Shirts</a><br><a href="hoodies">Hoodies</a><br><a href="sweatshirts">Sweatshirts</a>
    </div>
    <div><h4>Contact</h4>
      <div class="f-contact">
@@ -116,7 +119,7 @@ function footerHTML(){
          <span class="f-item-text">${addr}</span>
        </div>
      </div>
-     <a href="wholesale-t-shirts-tamil-nadu.html">Wholesale across Tamil Nadu</a><br>
+     <a href="wholesale-t-shirts-tamil-nadu">Wholesale across Tamil Nadu</a><br>
      <a href="${window.YCG.indiamart}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px"><img src="assets/brands/indiamart.svg" alt="IndiaMART" style="height:14px;width:auto"> Profile ↗</a><br>
      <a class="trust-link" href="${window.YCG.trustseal}" target="_blank" rel="noopener" data-mobile-img="assets/brand/indiamart-trustseal.jpg">IndiaMART TrustSeal ↗</a><br>
      <a href="${window.YCG.instagram}" target="_blank" rel="noopener">HAC Instagram ↗</a>
@@ -125,14 +128,15 @@ function footerHTML(){
   <div class="footer-bottom"><span>© ${new Date().getFullYear()} Your Choice Garments. All rights reserved.</span><span>Manufacturing partner for quality knitwear · Tiruppur, India</span></div>
  </div></footer>
  <a class="wa-fab" href="${waLink('Hello Your Choice Garments, I would like to enquire about wholesale garments.')}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><img src="assets/whatsapp.png" alt=""></a>
- <div class="sticky-bar"><a class="btn btn-wa" href="${waLink('Hello Your Choice Garments, I would like to enquire about wholesale garments.')}" target="_blank" rel="noopener">WhatsApp Enquiry</a><a class="btn btn-primary" href="enquiry.html">Enquire Now</a></div>`;
+ <div class="sticky-bar"><a class="btn btn-wa" href="${waLink('Hello Your Choice Garments, I would like to enquire about wholesale garments.')}" target="_blank" rel="noopener">WhatsApp Enquiry</a><a class="btn btn-primary" href="enquiry">Enquire Now</a></div>`;
 }
 document.addEventListener('DOMContentLoaded',()=>{
   const h=document.getElementById('site-header'); if(h) h.innerHTML=headerHTML();
   // Highlight current page in both navs, and its dropdown parent in the header
-  const page=(location.pathname.split('/').pop()||'index.html').toLowerCase();
+  const page=pageSlug();
   document.querySelectorAll('.navlinks a,.mobile-menu a').forEach(a=>{
-    if((a.getAttribute('href')||'').toLowerCase()===page) a.classList.add('active');
+    const href=(a.getAttribute('href')||'').replace(/\.html$/i,'').toLowerCase();
+    if(href===page||(page==='index'&&href==='/')) a.classList.add('active');
   });
   document.querySelectorAll('.navlinks .dropdown').forEach(d=>{
     if(d.querySelector('.dropdown-menu a.active')) d.querySelector(':scope>a').classList.add('active');
@@ -142,11 +146,10 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(dd&&dd.querySelector('.dropdown-menu a.active')) b.classList.add('active');
   });
   // Back button on every page except home: fixed circular arrow, no layout shift
-  if(h && !/(^\/$|\/index\.html$)/.test(location.pathname)){
+  if(h && !/(^\/$|\/index(\.html)?$)/.test(location.pathname)){
     h.insertAdjacentHTML('afterend','<button class="back-fab" id="backBtn" type="button" aria-label="Go back to previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>');
     const bb=document.getElementById('backBtn');
-    if(bb) bb.addEventListener('click',()=>{ if(history.length>1) history.back(); else location.href='index.html'; });
-  }
+    if(bb) bb.addEventListener('click',()=>{ if(history.length>1) history.back(); else location.href='/'; });  }
   const f=document.getElementById('site-footer'); if(f) f.innerHTML=footerHTML();
   // Label table cells so wide tables stack as readable cards on mobile
   document.querySelectorAll('.content-table').forEach(t=>{
@@ -283,26 +286,26 @@ document.addEventListener('click',e=>{
 // Every WhatsApp button opens the enquiry form first, so a name and number are
 // captured before the chat starts. The form prefills the product and the page.
 const ENQ_PRODUCTS={
- 'tshirts.html':'T-Shirts',
- 'round-neck-t-shirts.html':'Round Neck T-Shirts',
- 'oversized-t-shirts.html':'Oversized T-Shirts',
- 'polo-t-shirts.html':'Polo T-Shirts',
- 'full-sleeve-t-shirts.html':'Full Sleeve T-Shirts',
- 'custom-printed-t-shirts.html':'Custom Printed T-Shirts',
- 'polyester-sports-t-shirts.html':'Polyester Sports T-Shirts',
- 'boys-cotton-t-shirts.html':'Boys Cotton T-Shirts',
- 'hoodies.html':'Hoodies',
- 'sweatshirts.html':'Sweatshirts',
- 'winter-wear.html':'Winter Wear',
- 'private-label.html':'Private Label',
- 'customisation.html':'Customisation'
+ 'tshirts':'T-Shirts',
+ 'round-neck-t-shirts':'Round Neck T-Shirts',
+ 'oversized-t-shirts':'Oversized T-Shirts',
+ 'polo-t-shirts':'Polo T-Shirts',
+ 'full-sleeve-t-shirts':'Full Sleeve T-Shirts',
+ 'custom-printed-t-shirts':'Custom Printed T-Shirts',
+ 'polyester-sports-t-shirts':'Polyester Sports T-Shirts',
+ 'boys-cotton-t-shirts':'Boys Cotton T-Shirts',
+ 'hoodies':'Hoodies',
+ 'sweatshirts':'Sweatshirts',
+ 'winter-wear':'Winter Wear',
+ 'private-label':'Private Label',
+ 'customisation':'Customisation'
 };
 document.addEventListener('click',e=>{
   if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
   const a=e.target.closest&&e.target.closest('a[href*="wa.me/"]');
   if(!a) return;
-  const page=location.pathname.split('/').pop()||'index.html';
-  if(page==='enquiry.html'){
+  const page=pageSlug();
+  if(page==='enquiry'){
     // Already on the form: keep the chat link direct, but record the tap.
     if(typeof sendEnquiryToSheet==='function'){
       let text='';
@@ -317,7 +320,7 @@ document.addEventListener('click',e=>{
   const q=new URLSearchParams();
   if(product) q.set('product',product);
   if(from) q.set('from',from);
-  location.href='enquiry.html'+(q.toString()?'?'+q.toString():'');
+  location.href='/enquiry'+(q.toString()?'?'+q.toString():'');
 });
 
 // Share bar in the hero of every blog post (all use data-deco="hero-blog-post").

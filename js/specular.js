@@ -118,7 +118,7 @@ void main(){
   const pointer = { x: 0, y: 0, known: false };
   const items = [];
 
-  document.querySelectorAll('.hero-ctas .btn, .cta-band .ctas a.btn[href="enquiry.html"]').forEach(el => {
+  document.querySelectorAll('.hero-ctas .btn, .cta-band .ctas a.btn[href="enquiry"]').forEach(el => {
     el.classList.add('specular');
     el.innerHTML = '<span class="specular-label">' + el.innerHTML + '</span><canvas class="specular-light" aria-hidden="true"></canvas>';
     const canvas = el.querySelector('canvas');
@@ -136,7 +136,7 @@ void main(){
 
     const view = { width: 1, height: 1, ratio: 1 };
     const state = { spot: 0, level: 0, press: 0, ready: false };
-    const auto = el.closest('.hero-ctas') && el.getAttribute('href') === 'products.html';
+    const auto = el.closest('.hero-ctas') && el.getAttribute('href') === 'products';
     const tint = el.classList.contains('btn-hero');
     const item = { el, canvas, gl, program, u, vao, buffer, view, state, raf: 0, last: 0, visible: true,
       lineColor: tint ? '#3D5AFE' : S.lineColor, baseColor: tint ? '#3D5AFE' : S.baseColor };
