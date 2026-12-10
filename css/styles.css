@@ -754,8 +754,9 @@ form .row label{margin-top:0}
 .prose ul,.prose ol{display:grid;gap:10px;margin:0 0 22px 22px;color:#3A4356;font-size:15px;line-height:1.7}
 .prose li::marker{color:var(--blue)}
 .prose strong{color:var(--navy)}
-.prose a{color:var(--blue);font-weight:600}
-.prose a:hover{color:var(--red)}
+.prose a{color:var(--blue);font-weight:600;text-decoration:underline;text-decoration-color:rgba(16,32,176,.28);text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer;transition:color .18s,text-decoration-color .18s}
+.prose a:hover{color:var(--red);text-decoration-color:currentColor}
+.prose a:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:2px}
 .prose .scenario-caption{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:22px 0 10px}
 .prose h3{font-size:19px;margin:28px 0 10px}
 .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);margin:0 0 26px;background:#fff;-webkit-overflow-scrolling:touch}
@@ -801,6 +802,7 @@ form .row label{margin-top:0}
 .section-navy .prose p,.section-navy .prose li{color:#CBD5EC}
 .section-navy .prose strong{color:#fff}
 .section-navy .prose a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.section-navy .prose a:hover{color:#fff;text-decoration-color:rgba(255,255,255,.55)}
 .section-navy .prose li::marker{color:#8FA2D8}
 .section-navy .content-table td{color:#3A4356}
 .section-navy .section-head p{color:#CBD5EC}
