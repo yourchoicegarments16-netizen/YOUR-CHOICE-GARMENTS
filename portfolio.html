@@ -71,7 +71,7 @@
 
 /* ── Cards ── */
 .port-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:24px}
-.brand-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.brand-card{scroll-margin-top:120px;display:flex;flex-direction:column;background:#fff;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
 .brand-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
 .brand-card[hidden]{display:none}
 .brand-media{position:relative;aspect-ratio:4/3;background:var(--grey);overflow:hidden}
@@ -170,21 +170,6 @@
 .lb-close:hover{background:var(--red);border-color:var(--red)}
 .lb-close:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-
-/* ── Drift wall ── */
-.port-drift{padding-bottom:0;border-top:1px solid rgba(255,255,255,.09)}
-.drift-wall{position:relative;display:flex;flex-direction:column;gap:clamp(9px,1.1vw,14px);padding-bottom:clamp(46px,5vw,76px);overflow:hidden;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
-.drift-row{display:flex;width:max-content;gap:clamp(9px,1.1vw,14px);animation:drift 78s linear infinite}
-.drift-row:nth-child(2){animation-duration:96s;animation-direction:reverse}
-.drift-tile{flex:0 0 auto;width:clamp(116px,12vw,164px);aspect-ratio:4/5;border-radius:11px;overflow:hidden;background:rgba(255,255,255,.06);box-shadow:0 12px 30px rgba(0,0,0,.3);transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
-.drift-tile img{display:block;width:100%;height:100%;object-fit:cover}
-@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media (hover:hover){
-  .drift-row:hover{animation-play-state:paused}
-  .drift-tile:hover{transform:translateY(-9px) scale(1.05);box-shadow:0 22px 48px rgba(0,0,0,.5)}
-}
-@media (prefers-reduced-motion:reduce){.drift-row{animation:none}}
 
 @media(max-width:900px){
   .port-hero .container{grid-template-columns:1fr}
@@ -310,7 +295,7 @@
       </div>
       <div class="port-grid">
 
-        <article class="brand-card" data-category="corporate">
+        <article class="brand-card" id="aidni-express-line" data-category="corporate">
           <div class="brand-media">
             <button class="brand-photo" type="button" data-lightbox="assets/portfolio/aidni-01.jpg" data-caption="AIDNI Express Line — navy polo with white-tipped collar and chest embroidery" aria-label="View larger photo of AIDNI Express Line">
               <img src="assets/portfolio/aidni-01.jpg" alt="AIDNI Express Line navy polo uniform with white-tipped collar and chest embroidery" loading="lazy" decoding="async">
@@ -338,7 +323,7 @@
           </div>
         </article>
 
-        <article class="brand-card" data-category="corporate">
+        <article class="brand-card" id="sigma" data-category="corporate">
           <div class="brand-media">
             <button class="brand-photo" type="button" data-lightbox="assets/portfolio/sigma-04.jpg" data-caption="SIGMA — white cotton piqué polo with sky-blue collar and cuffs" aria-label="View larger photo of SIGMA">
               <img src="assets/portfolio/sigma-04.jpg" alt="SIGMA white cotton piqué polo with sky-blue contrast collar and sleeve cuffs" loading="lazy" decoding="async">
@@ -365,7 +350,7 @@
           </div>
         </article>
 
-        <article class="brand-card" data-category="corporate">
+        <article class="brand-card" id="tvs-motor-company" data-category="corporate">
           <div class="brand-media brand-media--mark" data-initial="T">
             <span class="brand-plate brand-plate--stack" aria-hidden="true"><img src="assets/brands/logos/tvs.png" alt="" loading="lazy"><b>TVS</b></span>
             <span class="brand-badge badge-corporate"><i></i>Corporate</span>
@@ -384,7 +369,7 @@
           </div>
         </article>
 
-        <article class="brand-card" data-category="corporate">
+        <article class="brand-card" id="ysl" data-category="corporate">
           <div class="brand-media brand-media--mark" data-initial="Y">
             <span class="brand-plate brand-plate--stack" aria-hidden="true"><img src="assets/brands/logos/ysl.png" alt="" loading="lazy"><b>YSL</b></span>
             <span class="brand-badge badge-corporate"><i></i>Corporate</span>
@@ -403,7 +388,7 @@
           </div>
         </article>
 
-        <article class="brand-card" data-category="corporate">
+        <article class="brand-card" id="ashok-leyland" data-category="corporate">
           <div class="brand-media brand-media--mark" data-initial="A">
             <span class="brand-plate brand-plate--stack" aria-hidden="true"><img src="assets/brands/logos/ashok-leyland.png" alt="" loading="lazy"><b>Ashok Leyland</b></span>
             <span class="brand-badge badge-corporate"><i></i>Corporate</span>
@@ -422,7 +407,7 @@
           </div>
         </article>
 
-        <article class="brand-card" data-category="corporate">
+        <article class="brand-card" id="visteon" data-category="corporate">
           <div class="brand-media">
             <button class="brand-photo" type="button" data-lightbox="assets/portfolio/visteon-01.jpg" data-caption="Visteon — mint-green polo with 25 Years Visteon chest logo" aria-label="View larger photo of Visteon">
               <img src="assets/portfolio/visteon-01.jpg" alt="Visteon mint-green corporate polo with 25 Years Visteon chest print" loading="lazy" decoding="async">
@@ -447,7 +432,7 @@
           </div>
         </article>
 
-        <article class="brand-card" data-category="corporate">
+        <article class="brand-card" id="tata-group" data-category="corporate">
           <div class="brand-media">
             <button class="brand-photo" type="button" data-lightbox="assets/portfolio/tata-motors-01.jpg" data-caption="Tata Motors — navy round-neck tee with reflective chest stripe and sleeve print" aria-label="View larger photo of Tata Group">
               <img src="assets/portfolio/tata-motors-01.jpg" alt="Tata Motors navy round-neck uniform tee with reflective chest stripe and sleeve logo" loading="lazy" decoding="async">
@@ -471,7 +456,7 @@
           </div>
         </article>
 
-        <article class="brand-card" data-category="corporate">
+        <article class="brand-card" id="hanon-corporate" data-category="corporate">
           <div class="brand-media">
             <button class="brand-photo" type="button" data-lightbox="assets/portfolio/hanon-systems-01.jpg" data-caption="Hanon Systems — sky-blue polo with Hanon Systems trainee chest print" aria-label="View larger photo of Hanon Corporate">
               <img src="assets/portfolio/hanon-systems-01.jpg" alt="Hanon Systems sky-blue corporate polo with Hanon Systems trainee chest print" loading="lazy" decoding="async">
@@ -495,7 +480,7 @@
           </div>
         </article>
 
-        <article class="brand-card" data-category="corporate">
+        <article class="brand-card" id="balaji-traders" data-category="corporate">
           <div class="brand-media brand-media--mark" data-initial="B">
             <span class="brand-plate brand-plate--word" aria-hidden="true">BALAJI<br>TRADERS<small>Trade &amp; retail</small></span>
             <span class="brand-badge badge-corporate"><i></i>Corporate</span>
@@ -534,7 +519,7 @@
       </div>
       <div class="port-grid">
 
-        <article class="brand-card" data-category="uniform">
+        <article class="brand-card" id="sharon-tea" data-category="uniform">
           <div class="brand-media">
             <button class="brand-photo" type="button" data-lightbox="assets/portfolio/sharon-tea-04.jpg" data-caption="Sharon Tea — forest-green estate polo with crest and yellow tipping" aria-label="View larger photo of Sharon Tea">
               <img src="assets/portfolio/sharon-tea-04.jpg" alt="Sharon Tea forest-green estate polo with yellow crest and contrast sleeve tipping" loading="lazy" decoding="async">
@@ -562,7 +547,7 @@
           </div>
         </article>
 
-        <article class="brand-card" data-category="uniform">
+        <article class="brand-card" id="hunts-world" data-category="uniform">
           <div class="brand-media">
             <button class="brand-photo" type="button" data-lightbox="assets/portfolio/hunts-world-01.jpg" data-caption="Hunts World — navy pocket polo with chest and back print" aria-label="View larger photo of Hunts World">
               <img src="assets/portfolio/hunts-world-01.jpg" alt="Hunts World navy pocket polo with The Business Expo chest print" loading="lazy" decoding="async">
@@ -588,7 +573,7 @@
           </div>
         </article>
 
-        <article class="brand-card" data-category="uniform">
+        <article class="brand-card" id="moon-bowl" data-category="uniform">
           <div class="brand-media">
             <button class="brand-photo" type="button" data-lightbox="assets/portfolio/moon-bowl-03.jpg" data-caption="Moon Bowl — maroon staff tee with full-colour back print" aria-label="View larger photo of Moon Bowl Restaurant">
               <img src="assets/portfolio/moon-bowl-03.jpg" alt="Moon Bowl Restaurant maroon staff tee with full-colour DTF back print" loading="lazy" decoding="async">
@@ -614,7 +599,7 @@
           </div>
         </article>
 
-        <article class="brand-card" data-category="uniform">
+        <article class="brand-card" id="the-wedding-pattarai" data-category="uniform">
           <div class="brand-media">
             <button class="brand-photo" type="button" data-lightbox="assets/portfolio/pattarai-pixels-02.jpg" data-caption="The Wedding Pattarai — white crew polo with monogram back print" aria-label="View larger photo of The Wedding Pattarai">
               <img src="assets/portfolio/pattarai-pixels-02.jpg" alt="The Wedding Pattarai white crew polo with monogram and studio back print" loading="lazy" decoding="async">
@@ -640,7 +625,7 @@
           </div>
         </article>
 
-        <article class="brand-card" data-category="uniform">
+        <article class="brand-card" id="five-star-solutions" data-category="uniform">
           <div class="brand-media">
             <button class="brand-photo" type="button" data-lightbox="assets/portfolio/five-star-solutions-03.jpg" data-caption="Five Star Solutions — navy pocket polo with five-star chest print" aria-label="View larger photo of Five Star Solutions">
               <img src="assets/portfolio/five-star-solutions-03.jpg" alt="Five Star Solutions navy pocket polo with five-star chest print" loading="lazy" decoding="async">
@@ -667,7 +652,7 @@
           </div>
         </article>
 
-        <article class="brand-card" data-category="uniform">
+        <article class="brand-card" id="thrive-gym" data-category="uniform">
           <div class="brand-media brand-media--mark" data-initial="T">
             <span class="brand-plate brand-plate--word" aria-hidden="true">THRIVE<br>GYM<small>Fitness</small></span>
             <span class="brand-badge badge-uniform"><i></i>Gym uniform</span>
@@ -686,7 +671,7 @@
           </div>
         </article>
 
-        <article class="brand-card" data-category="uniform">
+        <article class="brand-card" id="feathers-saloon" data-category="uniform">
           <div class="brand-media brand-media--mark" data-initial="F">
             <span class="brand-plate brand-plate--word" aria-hidden="true">FEATHERS<small>Saloon</small></span>
             <span class="brand-badge badge-uniform"><i></i>Salon uniform</span>
@@ -705,7 +690,7 @@
           </div>
         </article>
 
-        <article class="brand-card" data-category="uniform">
+        <article class="brand-card" id="kraftcare-car-wash" data-category="uniform">
           <div class="brand-media">
             <button class="brand-photo" type="button" data-lightbox="assets/portfolio/kraftcare-01.jpg" data-caption="Kraftcare — purple polo with neon collar and cuffs and chest logo" aria-label="View larger photo of Kraftcare Car Wash">
               <img src="assets/portfolio/kraftcare-01.jpg" alt="Kraftcare purple crew polo with neon green collar and cuffs and chest logo" loading="lazy" decoding="async">
@@ -750,7 +735,7 @@
       </div>
       <div class="port-grid">
 
-        <article class="brand-card" data-category="sports">
+        <article class="brand-card" id="en-garde-fencing" data-category="sports">
           <div class="brand-media">
             <button class="brand-photo" type="button" data-lightbox="assets/portfolio/engarde-fencing-02.jpg" data-caption="En Garde Fencing Academy — charcoal training tee with fencing print" aria-label="View larger photo of En Garde Fencing Academy">
               <img src="assets/portfolio/engarde-fencing-02.jpg" alt="En Garde Fencing Academy charcoal melange tee with fencing mask chest print" loading="lazy" decoding="async">
@@ -777,7 +762,7 @@
           </div>
         </article>
 
-        <article class="brand-card" data-category="sports">
+        <article class="brand-card" id="spartanz-ceg" data-category="sports">
           <div class="brand-media">
             <button class="brand-photo" type="button" data-lightbox="assets/portfolio/spartanz-01.jpg" data-caption="Spartanz CEG — charcoal and white quarter-zip pullover" aria-label="View larger photo of Spartanz CEG">
               <img src="assets/portfolio/spartanz-01.jpg" alt="Spartanz CEG Anna University charcoal and white quarter-zip pullover with chest crest" loading="lazy" decoding="async">
@@ -802,7 +787,7 @@
           </div>
         </article>
 
-        <article class="brand-card" data-category="sports">
+        <article class="brand-card" id="custom-sports-jerseys" data-category="sports">
           <div class="brand-media">
             <button class="brand-photo" type="button" data-lightbox="assets/portfolio/custom-sports-kcircle-01.jpg" data-caption="K-Circle Strikers — full-sublimation long-sleeve jersey" aria-label="View larger photo of K-Circle Strikers">
               <img src="assets/portfolio/custom-sports-kcircle-01.jpg" alt="K-Circle Strikers full-sublimation long-sleeve cricket jersey with all-over print" loading="lazy" decoding="async">
@@ -847,7 +832,7 @@
       </div>
       <div class="port-grid">
 
-        <article class="brand-card" data-category="brand">
+        <article class="brand-card" id="danke-dieu" data-category="brand">
           <div class="brand-media">
             <button class="brand-photo" type="button" data-lightbox="assets/portfolio/danke-dieu-06.jpg" data-caption="Danke Dieu — mint polo with contrast black collar and cuffs" aria-label="View larger photo of Danke Dieu">
               <img src="assets/portfolio/danke-dieu-06.jpg" alt="Danke Dieu mint green polo with contrast black collar, placket and cuffs" loading="lazy" decoding="async">
@@ -877,7 +862,7 @@
           </div>
         </article>
 
-        <article class="brand-card" data-category="brand">
+        <article class="brand-card" id="mk-model-kart" data-category="brand">
           <div class="brand-media">
             <button class="brand-photo" type="button" data-lightbox="assets/portfolio/mk-model-kart-01.jpg" data-caption="MK Model Kart — black zip-up hoodie with back print" aria-label="View larger photo of MK Model Kart">
               <img src="assets/portfolio/mk-model-kart-01.jpg" alt="MK Model Kart black zip-up hoodie with white back logo print" loading="lazy" decoding="async">
@@ -903,7 +888,7 @@
           </div>
         </article>
 
-        <article class="brand-card" data-category="brand">
+        <article class="brand-card" id="emphasis" data-category="brand">
           <div class="brand-media brand-media--mark" data-initial="E">
             <span class="brand-plate brand-plate--word" aria-hidden="true">EMPHASIS<small>Talk tee</small></span>
             <span class="brand-badge badge-brand"><i></i>Fashion brand</span>
@@ -922,7 +907,7 @@
           </div>
         </article>
 
-        <article class="brand-card" data-category="brand">
+        <article class="brand-card" id="aura-fashion" data-category="brand">
           <div class="brand-media brand-media--mark" data-initial="A">
             <span class="brand-plate brand-plate--word" aria-hidden="true">AURA<small>Fashion</small></span>
             <span class="brand-badge badge-brand"><i></i>Fashion label</span>
@@ -961,7 +946,7 @@
       </div>
       <div class="port-grid">
 
-        <article class="brand-card" data-category="institutional">
+        <article class="brand-card" id="icat" data-category="institutional">
           <div class="brand-media">
             <button class="brand-photo" type="button" data-lightbox="assets/portfolio/icat-01.jpg" data-caption="ICAT College — 16th Year Graduate Showcase 2026 hoodie print" aria-label="View larger photo of ICAT College">
               <img src="assets/portfolio/icat-01.jpg" alt="ICAT College of Design and Media black hoodie with 16th Year Graduate Showcase 2026 print" loading="lazy" decoding="async">
@@ -986,7 +971,7 @@
           </div>
         </article>
 
-        <article class="brand-card" data-category="instagram">
+        <article class="brand-card" id="quirkycrew" data-category="instagram">
           <div class="brand-media">
             <button class="brand-photo" type="button" data-lightbox="assets/portfolio/quirky-crew-01.jpg" data-caption="QuirkyCrew — white-label tee with hand-drawn red illustration and poetry" aria-label="View larger photo of QuirkyCrew">
               <img src="assets/portfolio/quirky-crew-01.jpg" alt="QuirkyCrew white-label tee with red hand-drawn illustration and poetry print" loading="lazy" decoding="async">
@@ -1023,23 +1008,6 @@
         </article>
 
       </div>
-    </div>
-  </section>
-
-  <!-- ── DRIFT WALL ── -->
-  <section class="section section-navy port-drift" aria-labelledby="driftWallTitle">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Client work</p>
-          <h2 id="driftWallTitle">The programmes, frame by frame.</h2>
-          <p>Garments from the case studies above. Hover any frame to pause the wall and lift it.</p>
-        </div>
-      </div>
-    </div>
-    <div class="drift-wall" id="driftWall" aria-hidden="true">
-      <div class="drift-row"></div>
-      <div class="drift-row"></div>
     </div>
   </section>
 
@@ -1099,34 +1067,6 @@
 <script>
 (function(){
   'use strict';
-
-  /* ── Drift wall: reuse the card photos as a moving ribbon ── */
-  (function(){
-    var wall = document.getElementById('driftWall');
-    if (!wall) return;
-    var rows = wall.querySelectorAll('.drift-row');
-    var seen = {}, srcs = [];
-    Array.prototype.forEach.call(document.querySelectorAll('.port-grid img'), function(img){
-      var src = img.getAttribute('src');
-      if (!src || seen[src]) return;
-      seen[src] = 1;
-      srcs.push(src);
-    });
-    if (!srcs.length) return;
-    srcs.forEach(function(src, i){
-      var tile = document.createElement('div');
-      var im = document.createElement('img');
-      tile.className = 'drift-tile';
-      im.src = src;
-      im.alt = '';
-      im.loading = 'lazy';
-      im.decoding = 'async';
-      tile.appendChild(im);
-      rows[i % rows.length].appendChild(tile);
-    });
-    /* duplicated half gives the seamless 50% loop */
-    Array.prototype.forEach.call(rows, function(row){ row.innerHTML += row.innerHTML; });
-  })();
 
   /* ── Filters ── */
   var cards = Array.prototype.slice.call(document.querySelectorAll('.brand-card[data-category]'));

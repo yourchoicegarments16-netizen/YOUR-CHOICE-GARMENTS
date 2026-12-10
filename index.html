@@ -57,7 +57,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Your Choice Garments","telephone":"+918220089690","email":"info@ycgarments.in","address":{"@type":"PostalAddress","streetAddress":"2, 1st Street, Balamurugan Nagar, Valayankadu","addressLocality":"Tiruppur","addressRegion":"Tamil Nadu","postalCode":"641603","addressCountry":"IN"},"url":"https://www.ycgarments.in/","description":"Garment manufacturer and wholesale supplier based in Tiruppur, Tamil Nadu."}</script>
 <link rel="stylesheet" href="css/styles.css">
 <link rel="stylesheet" href="css/im-trust.css">
-<script defer src="js/config.js"></script><script defer src="js/products.js"></script><script defer src="js/common.js"></script><script defer src="js/specular.js"></script>
+<script defer src="js/config.js"></script><script defer src="js/products.js"></script><script defer src="js/common.js"></script><script defer src="js/specular.js"></script><script defer src="js/morph-hero.js"></script><script defer src="js/drift-wall.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="assets/brand/favicon-white.png"><link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
@@ -67,11 +67,11 @@
 <!-- HERO SLIDESHOW -->
 <section class="hero" aria-label="Your Choice Garments introduction">
  <div class="hero-slides" id="heroSlides">
-   <div class="hero-slide active" style="background-image:url('assets/manufacturing/production-floor/unit-overview.jpg')"></div>
-   <div class="hero-slide" style="background-image:url('assets/manufacturing/production-floor/production-line.jpg')"></div>
-   <div class="hero-slide" style="background-image:url('assets/manufacturing/stitching/stitching-section.jpg')"></div>
-   <div class="hero-slide" style="background-image:url('assets/manufacturing/quality-check/quality-check.jpg')"></div>
-   <div class="hero-slide" style="background-image:url('assets/manufacturing/finishing/finishing-packing.jpg')"></div>
+   <div class="hero-slide active" data-src="assets/manufacturing/production-floor/unit-overview.jpg" style="background-image:url('assets/manufacturing/production-floor/unit-overview.jpg')"></div>
+   <div class="hero-slide" data-src="assets/manufacturing/production-floor/production-line.jpg" style="background-image:url('assets/manufacturing/production-floor/production-line.jpg')"></div>
+   <div class="hero-slide" data-src="assets/manufacturing/stitching/stitching-section.jpg" style="background-image:url('assets/manufacturing/stitching/stitching-section.jpg')"></div>
+   <div class="hero-slide" data-src="assets/manufacturing/quality-check/quality-check.jpg" style="background-image:url('assets/manufacturing/quality-check/quality-check.jpg')"></div>
+   <div class="hero-slide" data-src="assets/manufacturing/finishing/finishing-packing.jpg" style="background-image:url('assets/manufacturing/finishing/finishing-packing.jpg')"></div>
  </div>
  <div class="container"><div class="hero-inner">
    <p class="eyebrow">Tiruppur, India · Garment Manufacturing</p>
@@ -84,7 +84,7 @@
    <div class="hero-meta">
      <span><b>Since 2017</b> · Tiruppur unit</span>
      <span><b>GST</b> 33BKVPS2819B1Z0</span>
-     <span><b>IndiaMART</b> TrustSeal verified</span>
+     <span><b>IndiaMART</b> <a href="https://www.indiamart.com/yourchoicegarments/profile.html" target="_blank" rel="noopener">TrustSeal verified</a></span>
    </div>
  </div></div>
  <div class="hero-dots" id="heroDots" aria-label="Hero images"></div>
@@ -376,6 +376,21 @@
  </div>
 </section>
 
+<!-- CLIENT WORK DRIFT WALL -->
+<section class="section section-navy drift-band" aria-labelledby="driftWallTitle">
+ <div class="container">
+   <div class="section-head">
+     <div>
+       <p class="eyebrow">Client work</p>
+       <h2 id="driftWallTitle">The programmes, frame by frame.</h2>
+       <p>Garments produced for brands, teams and institutions. Hover any frame to slow it down; click it to open that programme.</p>
+     </div>
+     <a class="btn btn-hero" href="portfolio">View the full portfolio &rarr;</a>
+   </div>
+ </div>
+ <div class="dw" data-dw aria-label="Client programme photos"><div class="dw-plane"></div></div>
+</section>
+
 <!-- CTA -->
 <section class="cta-band" data-deco="cta-index">
  <div class="container">
@@ -407,15 +422,25 @@
       });
     });
 
-    // hero slideshow
+    // hero morph slider (falls back to the CSS slideshow when WebGL is unavailable)
     const slides=[...document.querySelectorAll('.hero-slide')];
     const dots=document.getElementById('heroDots');
-    let i=0,timer;
-    slides.forEach((_,n)=>{const b=document.createElement('button');b.className='hero-dot'+(n===0?' active':'');b.setAttribute('aria-label','Show slide '+(n+1));b.onclick=()=>{show(n);restart();};dots.appendChild(b);});
-    function show(n){slides[i].classList.remove('active');dots.children[i].classList.remove('active');i=n;slides[i].classList.add('active');dots.children[i].classList.add('active');}
-    function next(){show((i+1)%slides.length);}
+    let i=0,timer,morphReady=false;
+    const heroMorph = window.initHeroMorph ? initHeroMorph({
+      container: document.getElementById('heroSlides'),
+      images: slides.map(s=>s.dataset.src),
+      interval: 6000,
+      overlay: '#08102A',
+      onIndex: n=>markDot(n),
+      onReady: ()=>{morphReady=true;clearInterval(timer);}
+    }) : null;
+    function markDot(n){[...dots.children].forEach((d,k)=>d.classList.toggle('active',k===n));}
+    slides.forEach((_,n)=>{const b=document.createElement('button');b.className='hero-dot'+(n===0?' active':'');b.setAttribute('aria-label','Show slide '+(n+1));b.onclick=()=>{if(morphReady&&heroMorph){heroMorph.goTo(n);}else{show(n);restart();}};dots.appendChild(b);});
+    function show(n){slides[i].classList.remove('active');i=n;slides[i].classList.add('active');markDot(n);}
+    function next(){if(morphReady&&heroMorph){heroMorph.next();return;}show((i+1)%slides.length);}
     function restart(){clearInterval(timer);timer=setInterval(next,6000);}
     if(slides.length>1){restart();}
+    if(heroMorph&&heroMorph.start)heroMorph.start();
     // WhatsApp CTA
     document.getElementById('heroWa').href=waLink('Hello Your Choice Garments, I would like to discuss a wholesale garment requirement.');
     // Products showcase marquee
