@@ -13,7 +13,10 @@ window.YCG = {
   indiamart: "https://www.indiamart.com/yourchoicegarments/profile.html",
   trustseal: "https://www.indiamart.com/hacclothings/trustseal/",
   instagram: "https://www.instagram.com/hac_clothings/",
-  maps: "https://www.google.com/maps/dir/?api=1&destination=11.1187068,77.3221267",
+  maps: "https://www.google.com/maps/dir/?api=1&destination=11.1186053,77.3220922",
+  // Google Maps JavaScript API key for the store locator on /contact.
+  // Leave empty to keep the plain embed map; paste a key to switch to the locator.
+  mapsApiKey: "",
   // Enquiry log (Google Sheet). Apps Script web app URL, see tools/ENQUIRY-SHEET-SETUP.md.
   enquirySheet: "https://script.google.com/macros/s/AKfycbzH0p_CqPKdgf-K3ditPMrhYbL8SKbFLTtKF64utSWHHhl4TiV7VIaDe2D1gBmAR_M/exec",
   enquirySheetToken: "ycg-enq-7f3a91c4"
