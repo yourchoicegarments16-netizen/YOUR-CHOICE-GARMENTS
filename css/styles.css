@@ -203,6 +203,7 @@ html.fonts-wait .hero-ctas{animation:none;opacity:0;visibility:hidden}
 @media(prefers-reduced-motion:reduce){
   .hero-slide{transition:none;transform:none}
   .hero-slide.active{animation:none;transform:none}
+  .hero-morph-canvas{animation:none}
   .hero-inner>*{animation:none}
   .hero-dot{transition:none}
 }
