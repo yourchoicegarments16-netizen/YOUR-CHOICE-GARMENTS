@@ -171,6 +171,21 @@
 .lb-close:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
+/* ── Drift wall ── */
+.port-drift{padding-bottom:0;border-top:1px solid rgba(255,255,255,.09)}
+.drift-wall{position:relative;display:flex;flex-direction:column;gap:clamp(9px,1.1vw,14px);padding-bottom:clamp(46px,5vw,76px);overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.drift-row{display:flex;width:max-content;gap:clamp(9px,1.1vw,14px);animation:drift 78s linear infinite}
+.drift-row:nth-child(2){animation-duration:96s;animation-direction:reverse}
+.drift-tile{flex:0 0 auto;width:clamp(116px,12vw,164px);aspect-ratio:4/5;border-radius:11px;overflow:hidden;background:rgba(255,255,255,.06);box-shadow:0 12px 30px rgba(0,0,0,.3);transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.drift-tile img{display:block;width:100%;height:100%;object-fit:cover}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (hover:hover){
+  .drift-row:hover{animation-play-state:paused}
+  .drift-tile:hover{transform:translateY(-9px) scale(1.05);box-shadow:0 22px 48px rgba(0,0,0,.5)}
+}
+@media (prefers-reduced-motion:reduce){.drift-row{animation:none}}
+
 @media(max-width:900px){
   .port-hero .container{grid-template-columns:1fr}
   .port-collage{height:250px;max-width:560px;margin-top:4px}
@@ -1011,6 +1026,23 @@
     </div>
   </section>
 
+  <!-- ── DRIFT WALL ── -->
+  <section class="section section-navy port-drift" aria-labelledby="driftWallTitle">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Client work</p>
+          <h2 id="driftWallTitle">The programmes, frame by frame.</h2>
+          <p>Garments from the case studies above. Hover any frame to pause the wall and lift it.</p>
+        </div>
+      </div>
+    </div>
+    <div class="drift-wall" id="driftWall" aria-hidden="true">
+      <div class="drift-row"></div>
+      <div class="drift-row"></div>
+    </div>
+  </section>
+
 </main>
 
 <!-- ── CTA ── -->
@@ -1067,6 +1099,34 @@
 <script>
 (function(){
   'use strict';
+
+  /* ── Drift wall: reuse the card photos as a moving ribbon ── */
+  (function(){
+    var wall = document.getElementById('driftWall');
+    if (!wall) return;
+    var rows = wall.querySelectorAll('.drift-row');
+    var seen = {}, srcs = [];
+    Array.prototype.forEach.call(document.querySelectorAll('.port-grid img'), function(img){
+      var src = img.getAttribute('src');
+      if (!src || seen[src]) return;
+      seen[src] = 1;
+      srcs.push(src);
+    });
+    if (!srcs.length) return;
+    srcs.forEach(function(src, i){
+      var tile = document.createElement('div');
+      var im = document.createElement('img');
+      tile.className = 'drift-tile';
+      im.src = src;
+      im.alt = '';
+      im.loading = 'lazy';
+      im.decoding = 'async';
+      tile.appendChild(im);
+      rows[i % rows.length].appendChild(tile);
+    });
+    /* duplicated half gives the seamless 50% loop */
+    Array.prototype.forEach.call(rows, function(row){ row.innerHTML += row.innerHTML; });
+  })();
 
   /* ── Filters ── */
   var cards = Array.prototype.slice.call(document.querySelectorAll('.brand-card[data-category]'));
