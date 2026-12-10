@@ -432,7 +432,7 @@
       interval: 6000,
       overlay: '#08102A',
       onIndex: n=>markDot(n),
-      onReady: ()=>{morphReady=true;clearInterval(timer);}
+      onReady: ()=>{morphReady=true;clearInterval(timer);heroMorph.start();}
     }) : null;
     function markDot(n){[...dots.children].forEach((d,k)=>d.classList.toggle('active',k===n));}
     slides.forEach((_,n)=>{const b=document.createElement('button');b.className='hero-dot'+(n===0?' active':'');b.setAttribute('aria-label','Show slide '+(n+1));b.onclick=()=>{if(morphReady&&heroMorph){heroMorph.goTo(n);}else{show(n);restart();}};dots.appendChild(b);});

@@ -9,7 +9,7 @@ function navLink(href,label){
 function headerHTML(){
  return `<div class="topbar"><div class="container">
    <span>Tiruppur, Tamil Nadu · Garment Manufacturing & Wholesale</span>
-   <span><a href="tel:${window.YCG.phone}">${window.YCG.phoneDisplay}</a><span class="dot">·</span><a href="tel:${window.YCG.phoneSecondary}">${window.YCG.phoneSecondaryDisplay}</a><span class="dot">·</span><a href="${waLink('Hello Your Choice Garments, I would like to enquire.')}" target="_blank" rel="noopener">WhatsApp</a><span class="dot">·</span><a class="im-chip" href="${window.YCG.indiamart}" target="_blank" rel="noopener"><img src="assets/brands/indiamart.svg" alt="">IndiaMART TrustSeal</a></span>
+   <span><a href="tel:${window.YCG.phone}">${window.YCG.phoneDisplay}</a><span class="dot">·</span><a href="tel:${window.YCG.phoneSecondary}">${window.YCG.phoneSecondaryDisplay}</a><span class="dot">·</span><a href="${waLink('Hello Your Choice Garments, I would like to enquire.')}" target="_blank" rel="noopener">WhatsApp</a><span class="dot">·</span><a class="im-chip" href="${window.YCG.indiamart}" target="_blank" rel="noopener"><img src="assets/brands/indiamart.png" alt="">IndiaMART TrustSeal</a></span>
  </div></div>
  <header class="site"><div class="container nav">
   <a class="logo" href="/" aria-label="Your Choice Garments home">
@@ -75,8 +75,8 @@ function headerHTML(){
    <div class="mobile-quick">
      <a href="tel:${window.YCG.phone}" class="mq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><small>Call</small></a>
      <a href="${waLink('Hello Your Choice Garments, I would like to enquire.')}" target="_blank" rel="noopener" class="mq mq-wa"><img src="assets/whatsapp.png" alt=""><small>WhatsApp</small></a>
-     <a href="${window.YCG.indiamart}" target="_blank" rel="noopener" class="mq"><img src="assets/brands/indiamart-square.svg" alt="IndiaMART"><small>IndiaMART</small></a>
-     <a href="${window.YCG.trustseal}" target="_blank" rel="noopener" class="mq trust-link" data-mobile-img="assets/brand/indiamart-trustseal.jpg"><img src="assets/brands/indiamart-square.svg" alt="IndiaMART"><small>TrustSeal</small></a>
+     <a href="${window.YCG.indiamart}" target="_blank" rel="noopener" class="mq"><img src="assets/brands/indiamart.png" alt="IndiaMART"><small>IndiaMART</small></a>
+     <a href="${window.YCG.trustseal}" target="_blank" rel="noopener" class="mq trust-link" data-mobile-img="assets/brand/indiamart-trustseal.jpg"><img src="assets/brands/indiamart.png" alt="IndiaMART"><small>TrustSeal</small></a>
    </div>
   </div>
   <div class="mnav-pop" id="mnavPop" role="dialog" aria-modal="true" aria-label="Submenu" hidden>
@@ -120,14 +120,14 @@ function footerHTML(){
        </div>
      </div>
      <a href="wholesale-t-shirts-tamil-nadu">Wholesale across Tamil Nadu</a><br>
-     <a href="${window.YCG.indiamart}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px"><img src="assets/brands/indiamart.svg" alt="IndiaMART" style="height:14px;width:auto"> Profile ↗</a><br>
+     <a href="${window.YCG.indiamart}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px"><img src="assets/brands/indiamart.png" alt="IndiaMART" style="height:14px;width:auto"> Profile ↗</a><br>
      <a class="trust-link" href="${window.YCG.trustseal}" target="_blank" rel="noopener" data-mobile-img="assets/brand/indiamart-trustseal.jpg">IndiaMART TrustSeal ↗</a><br>
      <a href="${window.YCG.instagram}" target="_blank" rel="noopener">HAC Instagram ↗</a>
    </div>
   </div>
   <div class="footer-bottom"><span>© ${new Date().getFullYear()} Your Choice Garments. All rights reserved.</span><span>Manufacturing partner for quality knitwear · Tiruppur, India</span></div>
  </div></footer>
- <a class="wa-fab im-fab" href="${window.YCG.indiamart}" target="_blank" rel="noopener" aria-label="Open our IndiaMART profile"><img src="assets/brands/indiamart-square.svg" alt=""></a>
+ <a class="wa-fab im-fab" href="${window.YCG.indiamart}" target="_blank" rel="noopener" aria-label="Open our IndiaMART profile"><img src="assets/brands/indiamart.png" alt=""></a>
  <a class="wa-fab" href="${waLink('Hello Your Choice Garments, I would like to enquire about wholesale garments.')}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><img src="assets/whatsapp.png" alt=""></a>
  <div class="sticky-bar"><a class="btn btn-wa" href="${waLink('Hello Your Choice Garments, I would like to enquire about wholesale garments.')}" target="_blank" rel="noopener">WhatsApp Enquiry</a><a class="btn btn-primary" href="enquiry">Enquire Now</a></div>`;
 }

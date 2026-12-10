@@ -6,46 +6,46 @@
 
   /* photo, programme name, portfolio anchor */
   var ITEMS = [
-    ['assets/portfolio/aidni-01.jpg', 'AIDNI Express Line', 'aidni-express-line'],
-    ['assets/portfolio/aidni-03.jpg', 'AIDNI Express Line', 'aidni-express-line'],
-    ['assets/portfolio/custom-sports-kcircle-01.jpg', 'Custom Sports Jerseys', 'custom-sports-jerseys'],
-    ['assets/portfolio/custom-sports-kcircle-02.jpg', 'Custom Sports Jerseys', 'custom-sports-jerseys'],
-    ['assets/portfolio/danke-dieu-05.jpg', 'Danke Dieu', 'danke-dieu'],
-    ['assets/portfolio/danke-dieu-06.jpg', 'Danke Dieu', 'danke-dieu'],
-    ['assets/portfolio/danke-dieu-07.jpg', 'Danke Dieu', 'danke-dieu'],
-    ['assets/portfolio/engarde-fencing-02.jpg', 'En Garde Fencing Academy', 'en-garde-fencing'],
-    ['assets/portfolio/engarde-fencing-03.jpg', 'En Garde Fencing Academy', 'en-garde-fencing'],
-    ['assets/portfolio/five-star-solutions-01.jpg', 'Five Star Solutions', 'five-star-solutions'],
-    ['assets/portfolio/five-star-solutions-02.jpg', 'Five Star Solutions', 'five-star-solutions'],
-    ['assets/portfolio/five-star-solutions-03.jpg', 'Five Star Solutions', 'five-star-solutions'],
-    ['assets/portfolio/five-star-solutions-04.jpg', 'Five Star Solutions', 'five-star-solutions'],
-    ['assets/portfolio/hanon-systems-01.jpg', 'Hanon Systems', 'hanon-corporate'],
-    ['assets/portfolio/hunts-world-02.jpg', 'Hunts World', 'hunts-world'],
-    ['assets/portfolio/hunts-world-03.jpg', 'Hunts World', 'hunts-world'],
-    ['assets/portfolio/kraftcare-01.jpg', 'Kraftcare Car Wash', 'kraftcare-car-wash'],
-    ['assets/portfolio/kraftcare-02.jpg', 'Kraftcare Car Wash', 'kraftcare-car-wash'],
-    ['assets/portfolio/moon-bowl-01.jpg', 'Moon Bowl Restaurant', 'moon-bowl'],
-    ['assets/portfolio/moon-bowl-03.jpg', 'Moon Bowl Restaurant', 'moon-bowl'],
-    ['assets/portfolio/pattarai-pixels-02.jpg', 'The Wedding Pattarai', 'the-wedding-pattarai'],
-    ['assets/portfolio/pattarai-pixels-03.jpg', 'The Wedding Pattarai', 'the-wedding-pattarai'],
-    ['assets/portfolio/quirky-crew-01.jpg', 'QuirkyCrew', 'quirkycrew'],
-    ['assets/portfolio/sharon-tea-01.jpg', 'Sharon Tea', 'sharon-tea'],
-    ['assets/portfolio/sharon-tea-02.jpg', 'Sharon Tea', 'sharon-tea'],
-    ['assets/portfolio/sharon-tea-04.jpg', 'Sharon Tea', 'sharon-tea'],
-    ['assets/portfolio/sigma-01.jpg', 'SIGMA', 'sigma'],
-    ['assets/portfolio/sigma-02.jpg', 'SIGMA', 'sigma'],
-    ['assets/portfolio/sigma-03.jpg', 'SIGMA', 'sigma'],
-    ['assets/portfolio/sigma-04.jpg', 'SIGMA', 'sigma'],
-    ['assets/portfolio/tata-motors-01.jpg', 'Tata Group', 'tata-group'],
-    ['assets/portfolio/visteon-01.jpg', 'Visteon', 'visteon'],
-    ['assets/portfolio/visteon-02.jpg', 'Visteon', 'visteon']
+    ['assets/portfolio/wall/aidni-01.webp', 'AIDNI Express Line', 'aidni-express-line'],
+    ['assets/portfolio/wall/aidni-03.webp', 'AIDNI Express Line', 'aidni-express-line'],
+    ['assets/portfolio/wall/custom-sports-kcircle-01.webp', 'Custom Sports Jerseys', 'custom-sports-jerseys'],
+    ['assets/portfolio/wall/custom-sports-kcircle-02.webp', 'Custom Sports Jerseys', 'custom-sports-jerseys'],
+    ['assets/portfolio/wall/danke-dieu-05.webp', 'Danke Dieu', 'danke-dieu'],
+    ['assets/portfolio/wall/danke-dieu-06.webp', 'Danke Dieu', 'danke-dieu'],
+    ['assets/portfolio/wall/danke-dieu-07.webp', 'Danke Dieu', 'danke-dieu'],
+    ['assets/portfolio/wall/engarde-fencing-02.webp', 'En Garde Fencing Academy', 'en-garde-fencing'],
+    ['assets/portfolio/wall/engarde-fencing-03.webp', 'En Garde Fencing Academy', 'en-garde-fencing'],
+    ['assets/portfolio/wall/five-star-solutions-01.webp', 'Five Star Solutions', 'five-star-solutions'],
+    ['assets/portfolio/wall/five-star-solutions-02.webp', 'Five Star Solutions', 'five-star-solutions'],
+    ['assets/portfolio/wall/five-star-solutions-03.webp', 'Five Star Solutions', 'five-star-solutions'],
+    ['assets/portfolio/wall/five-star-solutions-04.webp', 'Five Star Solutions', 'five-star-solutions'],
+    ['assets/portfolio/wall/hanon-systems-01.webp', 'Hanon Systems', 'hanon-corporate'],
+    ['assets/portfolio/wall/hunts-world-02.webp', 'Hunts World', 'hunts-world'],
+    ['assets/portfolio/wall/hunts-world-03.webp', 'Hunts World', 'hunts-world'],
+    ['assets/portfolio/wall/kraftcare-01.webp', 'Kraftcare Car Wash', 'kraftcare-car-wash'],
+    ['assets/portfolio/wall/kraftcare-02.webp', 'Kraftcare Car Wash', 'kraftcare-car-wash'],
+    ['assets/portfolio/wall/moon-bowl-01.webp', 'Moon Bowl Restaurant', 'moon-bowl'],
+    ['assets/portfolio/wall/moon-bowl-03.webp', 'Moon Bowl Restaurant', 'moon-bowl'],
+    ['assets/portfolio/wall/pattarai-pixels-02.webp', 'The Wedding Pattarai', 'the-wedding-pattarai'],
+    ['assets/portfolio/wall/pattarai-pixels-03.webp', 'The Wedding Pattarai', 'the-wedding-pattarai'],
+    ['assets/portfolio/wall/quirky-crew-01.webp', 'QuirkyCrew', 'quirkycrew'],
+    ['assets/portfolio/wall/sharon-tea-01.webp', 'Sharon Tea', 'sharon-tea'],
+    ['assets/portfolio/wall/sharon-tea-02.webp', 'Sharon Tea', 'sharon-tea'],
+    ['assets/portfolio/wall/sharon-tea-04.webp', 'Sharon Tea', 'sharon-tea'],
+    ['assets/portfolio/wall/sigma-01.webp', 'SIGMA', 'sigma'],
+    ['assets/portfolio/wall/sigma-02.webp', 'SIGMA', 'sigma'],
+    ['assets/portfolio/wall/sigma-03.webp', 'SIGMA', 'sigma'],
+    ['assets/portfolio/wall/sigma-04.webp', 'SIGMA', 'sigma'],
+    ['assets/portfolio/wall/tata-motors-01.webp', 'Tata Group', 'tata-group'],
+    ['assets/portfolio/wall/visteon-01.webp', 'Visteon', 'visteon'],
+    ['assets/portfolio/wall/visteon-02.webp', 'Visteon', 'visteon']
   ];
 
   function tile(item, col, dup) {
     return '<a class="dw-tile" data-col="' + col + '" href="portfolio#' + item[2] + '"' +
       (dup ? ' tabindex="-1" aria-hidden="true"' : '') + '>' +
       '<span class="dw-inner"><img src="' + item[0] + '" alt="' +
-      (dup ? '' : 'Garment produced for ' + item[1]) + '" loading="lazy" decoding="async">' +
+      (dup ? '' : 'Garment produced for ' + item[1]) + '" loading="eager" decoding="async" draggable="false">' +
       '<span class="dw-shade"></span></span></a>';
   }
 
@@ -62,6 +62,16 @@
     var gap = parseFloat(cs.getPropertyValue('--dw-gap')) || 18;
     var unit = tileH + gap;
 
+    /* decode every photo before the first frame, so tiles never pop in mid-drift */
+    var seen = {}, pending = [];
+    ITEMS.forEach(function (it) {
+      if (seen[it[0]]) return;
+      seen[it[0]] = 1;
+      var im = new Image();
+      im.src = it[0];
+      pending.push(new Promise(function (res) { im.onload = im.onerror = res; }));
+    });
+
     var wallH = wall.getBoundingClientRect().height || 320;
     var count = Math.max(3, Math.min(6, Math.round(window.innerWidth / ((tileW + gap) * 1.35))));
     var tracks = [], offsets = [], velocities = [], base = [], copyH = [];
@@ -71,40 +81,44 @@
       return 1 + VARIANCE * pseudo;
     }
 
-    for (var c = 0; c < count; c++) {
-      var items = [];
-      for (var k = c; k < ITEMS.length; k += count) items.push(ITEMS[k]);
+    function build() {
+      for (var c = 0; c < count; c++) {
+        var items = [];
+        for (var k = c; k < ITEMS.length; k += count) items.push(ITEMS[k]);
 
-      var col = document.createElement('div');
-      col.className = 'dw-col';
-      var track = document.createElement('div');
-      track.className = 'dw-track';
+        var col = document.createElement('div');
+        col.className = 'dw-col';
+        var track = document.createElement('div');
+        track.className = 'dw-track';
 
-      var copies = Math.max(2, Math.ceil((wallH * 1.6) / (items.length * unit)) + 1);
-      var htmlFirst = '';
-      for (var i = 0; i < items.length; i++) htmlFirst += tile(items[i], c, false);
-      var htmlDup = '';
-      for (var d = 0; d < items.length; d++) htmlDup += tile(items[d], c, true);
-      var html = htmlFirst;
-      for (var r = 1; r < copies; r++) html += htmlDup;
+        var copies = Math.max(2, Math.ceil((wallH * 1.6) / (items.length * unit)) + 1);
+        var htmlFirst = '';
+        for (var i = 0; i < items.length; i++) htmlFirst += tile(items[i], c, false);
+        var htmlDup = '';
+        for (var d = 0; d < items.length; d++) htmlDup += tile(items[d], c, true);
+        var html = htmlFirst;
+        for (var r = 1; r < copies; r++) html += htmlDup;
 
-      track.innerHTML = html;
-      col.appendChild(track);
-      plane.appendChild(col);
+        track.innerHTML = html;
+        col.appendChild(track);
+        plane.appendChild(col);
 
-      tracks.push(track);
-      copyH.push(items.length * unit);
-      offsets.push(items.length * unit * ((c * 0.37) % 1));
-      velocities.push(0);
-      base.push(SPEED * columnFactor(c) * (c % 2 ? -1 : 1));
-      track.style.transform = 'translate3d(0,' + (-offsets[c]) + 'px,0)';
+        tracks.push(track);
+        copyH.push(items.length * unit);
+        offsets.push(items.length * unit * ((c * 0.37) % 1));
+        velocities.push(0);
+        base.push(SPEED * columnFactor(c) * (c % 2 ? -1 : 1));
+        track.style.transform = 'translate3d(0,' + (-offsets[c]) + 'px,0)';
+      }
+
+      place(0, 0);
+      requestAnimationFrame(frame);
     }
 
     function place(px, py) {
       plane.style.transform = 'translate(-50%,-50%) scale(1.18) rotateX(' + (TILT + py) +
         'deg) rotateY(' + (TURN + px) + 'deg) translateZ(' + (-DEPTH) + 'px)';
     }
-    place(0, 0);
 
     var ptr = { x: 0, y: 0 }, damped = { x: 0, y: 0 };
     var hovered = -1, active = null;
@@ -159,7 +173,8 @@
       }
       requestAnimationFrame(frame);
     }
-    requestAnimationFrame(frame);
+
+    Promise.all(pending).then(build);
   }
 
   function boot() {

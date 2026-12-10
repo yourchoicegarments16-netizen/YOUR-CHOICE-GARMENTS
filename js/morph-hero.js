@@ -202,6 +202,7 @@
         gl.bindTexture(gl.TEXTURE_2D, tex[current]);
         gl.uniform2fv(U.uCurrentSize, sizes[current]);
         if (opts.onIndex) opts.onIndex(current);
+        schedule();
       }
 
       function schedule() {
@@ -225,7 +226,6 @@
       el.classList.add('has-morph');
       resize();
       window.addEventListener('resize', resize);
-      if (opts.onReady) opts.onReady();
 
       if (window.IntersectionObserver) {
         new IntersectionObserver(function (entries) {
@@ -260,10 +260,12 @@
 
       draw(performance.now());
       raf = requestAnimationFrame(frame);
+      if (opts.onReady) opts.onReady();
     }
 
     return {
       goTo: function (i) { if (api) api.goTo(i); },
+      next: function () { if (api) api.next(); },
       start: function () { if (api) api.start(); }
     };
   };
