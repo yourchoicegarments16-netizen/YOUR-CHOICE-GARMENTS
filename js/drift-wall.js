@@ -45,7 +45,9 @@
     return '<a class="dw-tile" data-col="' + col + '" href="portfolio#' + item[2] + '"' +
       (dup ? ' tabindex="-1" aria-hidden="true"' : '') + '>' +
       '<span class="dw-inner"><img src="' + item[0] + '" alt="' +
-      (dup ? '' : 'Garment produced for ' + item[1]) + '" loading="eager" decoding="async" draggable="false">' +
+      (dup ? '' : item[1] + ' uniform made in Tiruppur by Your Choice Garments') +
+      '"' + (dup ? '' : ' title="' + item[1] + ' garment programme — Tiruppur"') +
+      ' loading="eager" decoding="async" draggable="false">' +
       '<span class="dw-shade"></span></span></a>';
   }
 
